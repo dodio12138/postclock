@@ -1,6 +1,6 @@
 // Checks data/*.json: format, valid time zones, sources exist, no duplicate windows.
 // Run: npm run validate
-import { readdirSync, readFileSync } from 'node:fs';
+import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dir = join(import.meta.dirname, '..', 'data');
@@ -26,6 +26,28 @@ for (const s of sources) if (!/^https?:\/\//.test(s.url)) fail(`sources.json: ${
 
 const HM = /^([01]\d|2[0-3]):[0-5]\d$|^24:00$/;
 const seen = new Map<string, string>();
+const WEEK = 7 * 1440;
+type Span = { at: string; key: string; spans: [number, number][]; w: Record<string, unknown> };
+const all: Span[] = [];
+const toMin = (hm: string) => {
+  const [h, m] = hm.split(':').map(Number);
+  return h * 60 + m;
+};
+/** Minutes-of-week intervals a window covers (audience local time), overnight and Sunday→Monday wrap included. */
+function weekSpans(w: Record<string, unknown>): [number, number][] {
+  const from = toMin(String(w.from));
+  let to = toMin(String(w.to));
+  if (to <= from) to += 1440;
+  const days = (w.days as number[] | undefined) ?? [1, 2, 3, 4, 5, 6, 7];
+  const out: [number, number][] = [];
+  for (const d of days) {
+    const a = (d - 1) * 1440 + from;
+    const b = (d - 1) * 1440 + to;
+    if (b <= WEEK) out.push([a, b]);
+    else out.push([a, WEEK], [0, b - WEEK]);
+  }
+  return out;
+}
 for (const f of readdirSync(join(dir, 'windows'))) {
   const list = read(join('windows', f));
   if (!Array.isArray(list)) {
@@ -52,7 +74,35 @@ for (const f of readdirSync(join(dir, 'windows'))) {
     const key = JSON.stringify([w.platform, w.audience, w.days ?? null, w.from, w.to]);
     if (seen.has(key)) fail(`${at}: duplicates ${seen.get(key)}`);
     seen.set(key, at);
+    if (HM.test(String(w.from)) && HM.test(String(w.to))) all.push({ at, key: `${w.platform}|${w.audience}`, spans: weekSpans(w), w });
   });
+}
+
+// Overlapping windows for the same platform and audience would be counted twice in the heatmap: merge them instead.
+for (let i = 0; i < all.length; i++) {
+  for (let j = i + 1; j < all.length; j++) {
+    const a = all[i];
+    const b = all[j];
+    if (a.key !== b.key) continue;
+    const hit = a.spans.some(([a0, a1]) => b.spans.some(([b0, b1]) => a0 < b1 && b0 < a1));
+    if (hit) fail(`${b.at}: overlaps ${a.at} (same platform and audience) — merge them or split the days`);
+  }
+}
+
+// Coverage table for the CI job summary: platforms × audiences, best confidence in each cell.
+const summary = process.env.GITHUB_STEP_SUMMARY;
+if (summary) {
+  const auds = audiences.filter((a) => a.id !== 'global').map((a) => a.id);
+  const best = (p: string, a: string) =>
+    all.filter((x) => x.key === `${p}|${a}`).map((x) => String(x.w.confidence)).sort()[0] ?? '';
+  const rows = platforms
+    .map((p) => `| ${p.id} | ${auds.map((a) => best(p.id, a) || '·').join(' | ')} |`)
+    .join('\n');
+  appendFileSync(
+    summary,
+    `### Data coverage\n\nBest confidence per platform and audience (· = no data).\n\n| | ${auds.join(' | ')} |\n|---|${auds.map(() => '---').join('|')}|\n${rows}\n\n` +
+      (errors.length ? `### ❌ ${errors.length} problem(s)\n\n${errors.map((e) => `- ${e}`).join('\n')}\n` : '✅ Data checks passed.\n'),
+  );
 }
 
 if (errors.length) {

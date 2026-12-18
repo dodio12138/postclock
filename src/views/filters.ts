@@ -1,5 +1,6 @@
 // Audience capsules and grouped platform chips.
 import { audiences, audiencesWithData, GROUPS, platforms, windows } from '../data';
+import { ISSUE_URL } from '../config';
 import { strings } from '../i18n';
 import { state, update } from '../state';
 import { esc } from '../ui/dom';
@@ -105,6 +106,6 @@ export function render() {
   root.querySelector('[data-label="p"]')!.textContent = t.platforms;
   audEl.innerHTML = `
     <div class="pills">${audHtml}</div>
-    ${missing.length ? `<p class="nodata-note">${missing.map((a) => `${a.flag} ${esc(a.name[L])}`).join('、')} — ${esc(t.noData)} <a href="CONTRIBUTING.md" target="_blank" rel="noopener">↗</a></p>` : ''}`;
+    ${missing.length ? `<p class="nodata-note">${missing.map((a) => `${a.flag} ${esc(a.name[L])}`).join('、')} — ${esc(t.noData)} <a href="${ISSUE_URL}" target="_blank" rel="noopener">↗</a></p>` : ''}`;
   platEl.innerHTML = groupsHtml;
 }

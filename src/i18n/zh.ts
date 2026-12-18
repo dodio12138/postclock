@@ -51,5 +51,6 @@ export const zh = {
   exportTitle: '发帖时钟',
   exportSub: '{city}时间 · {date}',
   exportConf: '亮 = 可靠（A 官方数据 · B 行业共识 · C 经验）',
+  about: '方法与来源',
   footer: '时段来自公开研究和经验文章，只是起点：账号后台的「粉丝活跃时间」最准。代码 MIT · 数据 CC BY 4.0',
 };

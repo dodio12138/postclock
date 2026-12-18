@@ -1,5 +1,5 @@
 import './styles/main.css';
-import { strings } from './i18n';
+import { browserLang, strings } from './i18n';
 import { init, state, subscribe, update, type View } from './state';
 import { $, esc } from './ui/dom';
 import { hidePopover } from './ui/popover';
@@ -20,6 +20,9 @@ function renderChrome() {
   $('#brand').textContent = t.title;
   $('#lang').textContent = t.langSwitch;
   $('#footer-text').textContent = t.footer;
+  const about = $<HTMLAnchorElement>('#about-link');
+  about.textContent = t.about;
+  about.href = `about.html${state.lang !== browserLang() ? `?lang=${state.lang}` : ''}`;
   const themeBtn = $('#theme');
   themeBtn.innerHTML = themeIcon();
   const label = t.theme[currentTheme() === 'dark' ? 'light' : 'dark'];

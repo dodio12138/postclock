@@ -53,5 +53,6 @@ export const en: typeof zh = {
   exportTitle: 'Postclock',
   exportSub: '{city} time · {date}',
   exportConf: 'Brighter = more reliable (A data · B consensus · C rule of thumb)',
+  about: 'Method & sources',
   footer: 'Windows come from public studies and practitioner posts; treat them as a starting point — your own analytics know best. Code MIT · Data CC BY 4.0',
 };

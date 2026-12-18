@@ -96,7 +96,8 @@ function watermark(): string {
   return (location.host + location.pathname).replace(/\/(index\.html)?$/, '');
 }
 
-export async function renderPng(): Promise<Blob> {
+/** @param mark text for the watermark; defaults to this page's address. */
+export async function renderPng(mark = watermark()): Promise<Blob> {
   const t = strings[state.lang];
   const L = state.lang;
   const css = getComputedStyle(document.documentElement);
@@ -153,7 +154,7 @@ export async function renderPng(): Promise<Blob> {
   ctx.textAlign = 'right';
   ctx.fillStyle = v('--accent');
   ctx.font = `600 22px ${font}`;
-  ctx.fillText(watermark(), SIZE - 60, ly + 38);
+  ctx.fillText(mark, SIZE - 60, ly + 38);
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), 'image/png'));
 }

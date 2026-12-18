@@ -3,6 +3,13 @@
 Postclock's posting windows live in `data/`. Every window needs a source link.
 Postclock 的时段数据都在 `data/` 里，每条都必须带来源链接。
 
+**Two ways to help / 两种方式：**
+
+- **No code:** [open a "Suggest a posting window" issue](../../issues/new?template=data.yml) with the source link. A maintainer turns it into data.
+  **不写代码：** 开一个「提供一个时段」issue，贴上来源链接，维护者来录入。
+- **Pull request:** edit the JSON as below. CI checks the format, time zones, sources and overlaps, and posts a coverage table in the job summary.
+  **提 PR：** 按下面的格式改 JSON。CI 会检查格式、时区、来源和重叠，并在 job summary 里给出覆盖表。
+
 ## Add a window / 加一个时段
 
 1. Add the source to `data/sources.json` (next free `id`, `title`, `url`, `year`, `type`: `official` / `research` / `experience`, optional `sample`).
@@ -38,6 +45,9 @@ Postclock 的时段数据都在 `data/` 里，每条都必须带来源链接。
 - **South Korea / 韩国** — nothing verifiable yet. Korean studies we found report usage but not hour of day (Opensurvey, Mobileindex, WiseApp). Instagram, YouTube, TikTok and Naver Blog data especially welcome.
 - Global studies written in the poster's local time (Sprout, Buffer, Hootsuite global reports) don't count for a country unless they break it out by country.
   只按发帖人当地时间写的全球研究不算某个国家的数据，除非它按国家拆分。
+
+- Two windows for the same platform and audience must not overlap (they'd be counted twice). Merge them, or split the days.
+  同一平台、同一受众的两条时段不能重叠（热力图会重复计算），合并或按天拆开。
 
 3. Run the checks / 跑一下检查：
 

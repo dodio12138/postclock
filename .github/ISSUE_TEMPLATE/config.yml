@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to contribute data / 怎么补数据
+    url: https://github.com/dodio12138/postclock/blob/main/CONTRIBUTING.md
+    about: Format, confidence levels and the data most wanted right now. / 格式、可靠度标准和最缺的数据。

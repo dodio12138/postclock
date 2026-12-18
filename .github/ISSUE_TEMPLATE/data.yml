@@ -1,0 +1,48 @@
+name: Suggest a posting window / 提供一个时段
+description: Know when an audience is online? Point us to the source and we'll add it. / 知道某地受众什么时候在线？给个来源，我们来补。
+labels: [data]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform / 平台
+      placeholder: Instagram
+    validations:
+      required: true
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Audience / 受众
+      options:
+        - China / 中国
+        - US East / 美东
+        - US West / 美西
+        - UK / 英国
+        - Central Europe / 中欧
+        - Japan / 日本
+        - South Korea / 韩国
+        - Brazil / 巴西
+        - India / 印度
+        - Eastern Australia / 澳东
+        - Other (say below) / 其他（下面说明）
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When, in the audience's local time / 什么时候（受众当地时间）
+      placeholder: Tue–Thu 19:00–22:00
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link / 来源链接
+      description: A study, platform data or a practitioner article about this audience. Global studies only count if they break out this country. / 针对这个受众的研究、平台数据或从业者文章；全球研究要按国家拆分才算。
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What the source says, sample size, anything else / 来源怎么说、样本量、其他

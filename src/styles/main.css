@@ -605,6 +605,36 @@ summary .ghost[aria-pressed='true'] { color: var(--text); }
   .globe-slot { width: 104px; }
 }
 
+/* ---------- docs page ---------- */
+.home { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.top .home + #lang { margin-left: auto; }
+.doc { max-width: 920px; margin: 0 auto; padding: 12px 24px 64px; }
+.doc h2 { font-size: 22px; margin: 40px 0 12px; }
+.doc h3 { font-size: 16px; margin: 28px 0 8px; }
+.doc p, .doc li { color: var(--text); }
+.doc .lead { font-size: 17px; line-height: 1.6; }
+.doc a { color: var(--accent); text-decoration: none; }
+.doc a:hover { text-decoration: underline; }
+.doc code { font-size: .9em; padding: 1px 5px; border-radius: 4px; background: var(--bg-3); }
+.doc .muted { color: var(--muted); }
+.doc .back { color: var(--muted); }
+.doc-scroll { overflow-x: auto; }
+.doc table { border-collapse: collapse; font-size: 13px; }
+.doc th, .doc td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: nowrap; }
+.doc td.muted { white-space: normal; min-width: 200px; }
+.doc .icon { vertical-align: -2px; }
+.cov th, .cov td { text-align: center; }
+.cov tbody th { text-align: left; font-weight: 500; }
+.cov thead th { font-weight: 500; color: var(--muted); font-size: 12px; line-height: 1.3; }
+.wanted { color: var(--accent); font-size: 11px; }
+.dot-empty { color: var(--faint); }
+.confs { display: grid; gap: 8px; margin: 0; }
+.confs div { display: flex; gap: 12px; align-items: center; }
+.confs dd { margin: 0; }
+.srcs { list-style: none; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.srcs li:target { background: var(--bg-3); border-radius: 6px; }
+.foot a { color: var(--muted); }
+
 /* ---------- footer ---------- */
 .foot { max-width: 1280px; margin: 0 auto; padding: 0 24px 32px; color: var(--faint); font-size: 12px; }
 

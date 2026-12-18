@@ -1,5 +1,9 @@
 # Postclock
 
+[![The Postclock dial: a London day with posting windows for China, US and UK audiences](docs/dial.png)](https://dodio12138.github.io/postclock/)
+
+**[Open Postclock →](https://dodio12138.github.io/postclock/)** · [Method & sources](https://dodio12138.github.io/postclock/about.html)
+
 **When to post, in your time zone.** Open it and it tells you which platforms are in a good posting window right now, when the next one starts, and draws the day as a 24-hour dial.
 
 Best-time-to-post articles are written in the poster's local time. If you live in London and want Beijing or New York to see your post, you have to convert time zones, DST and weekdays yourself (Beijing Monday 09:00 = London Monday 01:00 = New York Sunday 20:00). Postclock does that for you.
@@ -24,7 +28,7 @@ npm run validate  # data checks
 npm run build     # static site in dist/
 ```
 
-Data: see [CONTRIBUTING.md](CONTRIBUTING.md). Code MIT, data CC BY 4.0.
+Data: see [CONTRIBUTING.md](CONTRIBUTING.md) — or just [suggest a window](https://github.com/dodio12138/postclock/issues/new?template=data.yml) with a source link. Code MIT, data CC BY 4.0.
 
 ---
 
