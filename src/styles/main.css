@@ -25,6 +25,9 @@
   --heat: #ffc65a;
   --cell-0: #161a23;
   --page-glow: #1a1f2e;
+  --globe-sea: #121722;
+  --globe-land: #343b4d;
+  --globe-night: rgba(0, 0, 8, .36);
   --o-A: 1;
   --o-B: .66;
   --o-C: .4;
@@ -57,6 +60,9 @@
   --heat: #d36b00;
   --cell-0: #efece5;
   --page-glow: #ffffff;
+  --globe-sea: #e6ebf2;
+  --globe-land: #c9ccd3;
+  --globe-night: rgba(25, 35, 70, .16);
   --o-A: 1;
   --o-B: .74;
   --o-C: .52;
@@ -340,7 +346,7 @@ a { color: inherit; }
 .dial [data-key]:focus-visible { outline: none; }
 .dial .arc-label {
   fill: var(--arc-label);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   pointer-events: none;
 }
@@ -579,6 +585,25 @@ summary .ghost[aria-pressed='true'] { color: var(--text); }
 .conv-who { color: var(--muted); min-width: 110px; }
 .conv-when { font-weight: 600; }
 .warn { flex-basis: 100%; margin: 6px 0 0; font-size: 13px; color: var(--accent); }
+
+/* ---------- globe ---------- */
+.aud-row { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 14px; align-items: start; }
+.globe-slot { width: 132px; aspect-ratio: 1; }
+.globe { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
+.globe:active { cursor: grabbing; }
+.globe .g-sphere { fill: var(--globe-sea); }
+.globe .g-grat { fill: none; stroke: var(--line); stroke-width: .4; opacity: .6; }
+.globe .g-country { fill: var(--globe-land); stroke: var(--globe-sea); stroke-width: .35; transition: fill .3s var(--ease); }
+.globe .g-country.pickable { cursor: pointer; }
+.globe .g-country.on { fill: var(--accent); }
+.globe .g-night { fill: var(--globe-night); pointer-events: none; }
+.globe .g-rim { fill: none; stroke: var(--line); stroke-width: 1; pointer-events: none; }
+.globe .g-aud { fill: var(--text); stroke: var(--globe-sea); stroke-width: 1; }
+.globe .g-me { fill: var(--hand); stroke: var(--accent); stroke-width: 2; }
+@media (max-width: 480px) {
+  .aud-row { grid-template-columns: minmax(0, 1fr) 104px; }
+  .globe-slot { width: 104px; }
+}
 
 /* ---------- footer ---------- */
 .foot { max-width: 1280px; margin: 0 auto; padding: 0 24px 32px; color: var(--faint); font-size: 12px; }

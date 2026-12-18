@@ -6,7 +6,7 @@ import { hidePopover } from './ui/popover';
 import { applyTheme, currentTheme, themeIcon, toggleTheme, watchSystemTheme } from './ui/theme';
 import { render as renderConvert, mountConvert } from './views/convert';
 import { mountDial, render as renderDial } from './views/dial';
-import { mountFilters, render as renderFilters } from './views/filters';
+import { mountFilters, render as renderFilters, updateGlobe } from './views/filters';
 import { mountNow, refresh as refreshNow, tick } from './views/now';
 import { mountShare, render as renderShare } from './views/share';
 import { mountWeek, render as renderWeek } from './views/week';
@@ -66,6 +66,7 @@ subscribe((s, prev) => {
   renderShare();
   refreshNow();
   renderFilters();
+  updateGlobe();
   renderDial(s.me === prev.me && s.view === prev.view);
   renderWeek();
   renderConvert();

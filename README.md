@@ -9,7 +9,8 @@ Best-time-to-post articles are written in the poster's local time. If you live i
 - **Week** — a 7 × 24 heatmap of your local week; the three hottest hours are marked ①②③.
 - **Convert** — "reach New York at Tue 09:00" → your time, and "if I post now" → everyone's time, with a warning in the weeks when DST is out of step.
 - **Share image** — export the dial as a 1200 × 1200 PNG, ready for X.
-- **Audience** — "where I am" and "who I want to reach" are separate choices.
+- **Audience** — "where I am" and "who I want to reach" are separate choices. China, US East/West, UK, Central Europe, Japan, Brazil and eastern Australia have sourced data; India is thin and Korea has none yet (help wanted).
+- **Globe** — a small draggable globe lights your audiences and shades the night side live.
 - **Dark and light** — follows your system, or pick one.
 - **Shareable** — every filter is in the URL; the recipient sees the same filters in *their* time zone.
 

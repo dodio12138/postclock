@@ -40,5 +40,96 @@
     "sources": [
       11
     ]
+  },
+  {
+    "platform": "tiktok",
+    "audience": "jp",
+    "from": "21:00",
+    "to": "23:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "before-bed golden time",
+      "zh": "睡前黄金时段"
+    },
+    "sources": [
+      44,
+      49,
+      50
+    ]
+  },
+  {
+    "platform": "tiktok",
+    "audience": "br",
+    "from": "20:00",
+    "to": "24:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Most-used band (user survey)",
+      "zh": "使用最多的时段（用户调查）"
+    },
+    "sources": [
+      58,
+      59
+    ]
+  },
+  {
+    "platform": "tiktok",
+    "audience": "br",
+    "from": "18:00",
+    "to": "20:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Second-most-used band",
+      "zh": "第二多的时段"
+    },
+    "sources": [
+      58,
+      59
+    ]
+  },
+  {
+    "platform": "tiktok",
+    "audience": "au-east",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "22:00",
+    "to": "23:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Late weeknight",
+      "zh": "工作日深夜"
+    },
+    "sources": [
+      61
+    ]
+  },
+  {
+    "platform": "tiktok",
+    "audience": "au-east",
+    "days": [
+      2,
+      3,
+      4
+    ],
+    "from": "08:00",
+    "to": "09:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Weekday morning",
+      "zh": "工作日早上"
+    },
+    "sources": [
+      61
+    ]
   }
 ]

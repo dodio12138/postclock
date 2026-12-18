@@ -39,5 +39,143 @@
       13,
       14
     ]
+  },
+  {
+    "platform": "x",
+    "audience": "jp",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "07:00",
+    "to": "08:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "morning commute",
+      "zh": "早上通勤"
+    },
+    "sources": [
+      44,
+      45,
+      46
+    ]
+  },
+  {
+    "platform": "x",
+    "audience": "jp",
+    "from": "12:00",
+    "to": "13:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "lunch break",
+      "zh": "午休"
+    },
+    "sources": [
+      44,
+      45,
+      46
+    ]
+  },
+  {
+    "platform": "x",
+    "audience": "jp",
+    "from": "20:00",
+    "to": "22:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "evening golden time",
+      "zh": "晚间黄金时段"
+    },
+    "sources": [
+      45,
+      46
+    ]
+  },
+  {
+    "platform": "x",
+    "audience": "eu-central",
+    "from": "22:00",
+    "to": "24:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "France, video posts only",
+      "zh": "法国，仅视频推文"
+    },
+    "sources": [
+      52
+    ]
+  },
+  {
+    "platform": "x",
+    "audience": "br",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "12:00",
+    "to": "15:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Weekday lunch to early afternoon",
+      "zh": "工作日午间到下午"
+    },
+    "sources": [
+      56
+    ]
+  },
+  {
+    "platform": "x",
+    "audience": "br",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "18:00",
+    "to": "21:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Weekday evening",
+      "zh": "工作日晚上"
+    },
+    "sources": [
+      56
+    ]
+  },
+  {
+    "platform": "x",
+    "audience": "au-east",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "18:00",
+    "to": "20:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Weekday evenings",
+      "zh": "工作日晚上"
+    },
+    "sources": [
+      61
+    ]
   }
 ]

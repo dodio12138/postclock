@@ -32,6 +32,13 @@ Postclock 的时段数据都在 `data/` 里，每条都必须带来源链接。
 - A new audience goes in `data/audiences.json` with one representative IANA time zone.
   Audiences without windows show "no data yet" in the app — that's where help is most welcome.
 
+## Wanted / 最缺的数据
+
+- **India / 印度** — only one small Instagram survey so far. Most "best time to post in India" pages just convert global studies to IST; we need India-specific data (YouTube, X, LinkedIn, ShareChat, Moj).
+- **South Korea / 韩国** — nothing verifiable yet. Korean studies we found report usage but not hour of day (Opensurvey, Mobileindex, WiseApp). Instagram, YouTube, TikTok and Naver Blog data especially welcome.
+- Global studies written in the poster's local time (Sprout, Buffer, Hootsuite global reports) don't count for a country unless they break it out by country.
+  只按发帖人当地时间写的全球研究不算某个国家的数据，除非它按国家拆分。
+
 3. Run the checks / 跑一下检查：
 
 ```bash

@@ -59,5 +59,57 @@
       11,
       19
     ]
+  },
+  {
+    "platform": "youtube",
+    "audience": "jp",
+    "from": "18:00",
+    "to": "22:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "evenings, best before a day off",
+      "zh": "晚上，休息日前一晚最好"
+    },
+    "sources": [
+      44
+    ]
+  },
+  {
+    "platform": "youtube",
+    "audience": "eu-central",
+    "from": "18:00",
+    "to": "21:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Peak 19:00 in France; weekends strongest",
+      "zh": "法国 19 点最高；周末最好"
+    },
+    "sources": [
+      52
+    ]
+  },
+  {
+    "platform": "youtube",
+    "audience": "au-east",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "18:00",
+    "to": "20:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "After-work evening",
+      "zh": "下班后晚上"
+    },
+    "sources": [
+      64
+    ]
   }
 ]

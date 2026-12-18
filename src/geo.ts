@@ -83,3 +83,20 @@ export function allTimeZones(): string[] {
   const f = (Intl as unknown as { supportedValuesOf?: (k: string) => string[] }).supportedValuesOf;
   return f ? f('timeZone') : Object.keys(ZONES);
 }
+
+/** [lon, lat] where the sun is overhead at instant t (low-precision solar position, < 0.5°). */
+export function subsolarPoint(t: number): [number, number] {
+  const rad = Math.PI / 180;
+  const n = t / 86_400_000 + 2440587.5 - 2451545.0; // days since J2000
+  const L = (280.46 + 0.9856474 * n) % 360;
+  const g = (357.528 + 0.9856003 * n) * rad;
+  const lambda = (L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad;
+  const eps = (23.439 - 0.0000004 * n) * rad;
+  const dec = Math.asin(Math.sin(eps) * Math.sin(lambda));
+  const ra = Math.atan2(Math.cos(eps) * Math.sin(lambda), Math.cos(lambda)) / rad;
+  const gmst = (280.46061837 + 360.98564736629 * n) % 360;
+  let lon = (ra - gmst) % 360;
+  if (lon < -180) lon += 360;
+  if (lon > 180) lon -= 360;
+  return [lon, dec / rad];
+}

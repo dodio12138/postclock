@@ -280,7 +280,7 @@ function drawArc(it: ArcItem) {
   const [x, y] = polar((c.a0 + c.a1) / 2, (c.r0 + c.r1) / 2);
   it.label.setAttribute('x', x.toFixed(1));
   it.label.setAttribute('y', y.toFixed(1));
-  it.label.style.opacity = len > 30 && c.r1 - c.r0 > 14 ? '' : '0';
+  it.label.style.opacity = len > 30 && c.r1 - c.r0 > 11 ? '' : '0';
 }
 
 function renderDays(todayWd: number) {

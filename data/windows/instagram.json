@@ -16,5 +16,251 @@
       11,
       12
     ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "jp",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "07:00",
+    "to": "09:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "weekday commute",
+      "zh": "工作日通勤"
+    },
+    "sources": [
+      47,
+      48
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "jp",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "12:00",
+    "to": "13:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "weekday lunch",
+      "zh": "工作日午休"
+    },
+    "sources": [
+      47,
+      48
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "jp",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "20:00",
+    "to": "22:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "weekday evening peak",
+      "zh": "工作日晚间高峰"
+    },
+    "sources": [
+      44,
+      47,
+      48
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "jp",
+    "days": [
+      6,
+      7
+    ],
+    "from": "10:00",
+    "to": "11:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "weekend late morning",
+      "zh": "周末上午"
+    },
+    "sources": [
+      44,
+      47,
+      48
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "eu-central",
+    "days": [
+      6,
+      7
+    ],
+    "from": "20:00",
+    "to": "23:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "France study + Europe-wide panel agree",
+      "zh": "法国研究与欧洲样本一致"
+    },
+    "sources": [
+      51,
+      53
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "eu-central",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "19:00",
+    "to": "23:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "France, 900k posts",
+      "zh": "法国，90 万帖"
+    },
+    "sources": [
+      51
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "eu-central",
+    "from": "12:00",
+    "to": "13:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Midday secondary peak (France)",
+      "zh": "中午次高峰（法国）"
+    },
+    "sources": [
+      51
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "br",
+    "from": "18:00",
+    "to": "22:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "Comscore heat map + user survey agree",
+      "zh": "Comscore 热力图与用户调查一致"
+    },
+    "sources": [
+      56,
+      57
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "in",
+    "days": [
+      6,
+      7
+    ],
+    "from": "20:00",
+    "to": "24:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Small survey of Indian professionals",
+      "zh": "印度职场人士小样本调查"
+    },
+    "sources": [
+      60
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "in",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "16:00",
+    "to": "18:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Weak weekday peak (small survey)",
+      "zh": "工作日峰值不明显（小样本）"
+    },
+    "sources": [
+      60
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "au-east",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "from": "18:00",
+    "to": "22:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Weeknight evenings",
+      "zh": "工作日晚上"
+    },
+    "sources": [
+      61,
+      62
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "au-east",
+    "days": [
+      6
+    ],
+    "from": "09:00",
+    "to": "11:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "Saturday morning",
+      "zh": "周六上午"
+    },
+    "sources": [
+      61,
+      63
+    ]
   }
 ]

@@ -6,10 +6,37 @@ import { esc } from '../ui/dom';
 import { iconSvg } from '../ui/icons';
 
 let root: HTMLElement;
+let audEl: HTMLElement;
+let platEl: HTMLElement;
 const open = new Set<string>(GROUPS);
+let globe: Promise<typeof import('./globe')> | null = null;
+
+/** The globe and its map data load on their own, after the first paint. */
+function loadGlobe(slot: HTMLElement) {
+  globe = import('./globe');
+  globe.then((m) => m.mountGlobe(slot)).catch(() => slot.remove());
+}
+
+export function updateGlobe() {
+  globe?.then((m) => m.updateGlobe());
+}
 
 export function mountFilters(el: HTMLElement) {
   root = el;
+  root.innerHTML = `
+    <section class="filter-block">
+      <h2 class="label" data-label="aud"></h2>
+      <div class="aud-row"><div class="aud-main"></div><div class="globe-slot" aria-hidden="false"></div></div>
+    </section>
+    <section class="filter-block">
+      <h2 class="label" data-label="p"></h2>
+      <div class="plat-main"></div>
+    </section>`;
+  audEl = root.querySelector('.aud-main')!;
+  platEl = root.querySelector('.plat-main')!;
+  const slot = root.querySelector<HTMLElement>('.globe-slot')!;
+  if ('requestIdleCallback' in window) requestIdleCallback(() => loadGlobe(slot));
+  else setTimeout(() => loadGlobe(slot), 200);
   root.addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
     const aud = t.closest<HTMLElement>('[data-aud]');
@@ -74,14 +101,10 @@ export function render() {
     </details>`;
   }).join('');
 
-  root.innerHTML = `
-    <section class="filter-block">
-      <h2 class="label">${esc(t.audience)}</h2>
-      <div class="pills">${audHtml}</div>
-      ${missing.length ? `<p class="nodata-note">${missing.map((a) => `${a.flag} ${esc(a.name[L])}`).join('、')} — ${esc(t.noData)} <a href="CONTRIBUTING.md" target="_blank" rel="noopener">↗</a></p>` : ''}
-    </section>
-    <section class="filter-block">
-      <h2 class="label">${esc(t.platforms)}</h2>
-      ${groupsHtml}
-    </section>`;
+  root.querySelector('[data-label="aud"]')!.textContent = t.audience;
+  root.querySelector('[data-label="p"]')!.textContent = t.platforms;
+  audEl.innerHTML = `
+    <div class="pills">${audHtml}</div>
+    ${missing.length ? `<p class="nodata-note">${missing.map((a) => `${a.flag} ${esc(a.name[L])}`).join('、')} — ${esc(t.noData)} <a href="CONTRIBUTING.md" target="_blank" rel="noopener">↗</a></p>` : ''}`;
+  platEl.innerHTML = groupsHtml;
 }

@@ -1,0 +1,91 @@
+[
+  {
+    "platform": "facebook",
+    "audience": "eu-central",
+    "from": "20:00",
+    "to": "23:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "France, 2.5M posts",
+      "zh": "法国，250 万帖"
+    },
+    "sources": [
+      54,
+      53
+    ]
+  },
+  {
+    "platform": "facebook",
+    "audience": "br",
+    "from": "10:00",
+    "to": "14:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Late morning to early afternoon",
+      "zh": "上午到下午早些时候"
+    },
+    "sources": [
+      56
+    ]
+  },
+  {
+    "platform": "facebook",
+    "audience": "br",
+    "from": "19:00",
+    "to": "22:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Evening, strongest on Sundays",
+      "zh": "晚上，周日最强"
+    },
+    "sources": [
+      56
+    ]
+  },
+  {
+    "platform": "facebook",
+    "audience": "au-east",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "from": "17:00",
+    "to": "21:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Weeknight evenings",
+      "zh": "工作日晚上"
+    },
+    "sources": [
+      61
+    ]
+  },
+  {
+    "platform": "facebook",
+    "audience": "au-east",
+    "days": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "from": "10:00",
+    "to": "11:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Mid-morning",
+      "zh": "上午"
+    },
+    "sources": [
+      61
+    ]
+  }
+]

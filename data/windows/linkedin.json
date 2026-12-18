@@ -1,0 +1,65 @@
+[
+  {
+    "platform": "linkedin",
+    "audience": "eu-central",
+    "days": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "14:00",
+    "to": "17:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Company pages, mostly European audiences",
+      "zh": "公司主页，受众以欧洲为主"
+    },
+    "sources": [
+      55
+    ]
+  },
+  {
+    "platform": "linkedin",
+    "audience": "au-east",
+    "days": [
+      2,
+      3,
+      4
+    ],
+    "from": "08:00",
+    "to": "10:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Business-hours morning",
+      "zh": "上班时间上午"
+    },
+    "sources": [
+      61
+    ]
+  },
+  {
+    "platform": "linkedin",
+    "audience": "au-east",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "16:00",
+    "to": "17:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Late afternoon",
+      "zh": "傍晚前"
+    },
+    "sources": [
+      61
+    ]
+  }
+]
