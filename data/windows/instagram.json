@@ -1,0 +1,20 @@
+[
+  {
+    "platform": "instagram",
+    "audience": "us-east",
+    "days": [
+      2,
+      3,
+      4
+    ],
+    "from": "09:00",
+    "to": "15:00",
+    "confidence": "B",
+    "kind": "post",
+    "sources": [
+      10,
+      11,
+      12
+    ]
+  }
+]

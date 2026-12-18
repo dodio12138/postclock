@@ -1,0 +1,23 @@
+[
+  {
+    "platform": "steam",
+    "audience": "us-west",
+    "days": [
+      1,
+      3
+    ],
+    "from": "10:00",
+    "to": "11:00",
+    "confidence": "A",
+    "kind": "launch",
+    "note": {
+      "en": "Default 10:00 PT; avoid Tuesdays and sales",
+      "zh": "默认 10:00 PT；避开周二和大促"
+    },
+    "sources": [
+      34,
+      35,
+      36
+    ]
+  }
+]

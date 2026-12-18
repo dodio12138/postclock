@@ -1,0 +1,43 @@
+[
+  {
+    "platform": "x",
+    "audience": "us-east",
+    "days": [
+      2,
+      3,
+      4
+    ],
+    "from": "09:00",
+    "to": "13:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "Tue–Thu mornings",
+      "zh": "周二到周四上午"
+    },
+    "sources": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "platform": "x",
+    "audience": "us-east",
+    "days": [
+      6
+    ],
+    "from": "09:00",
+    "to": "12:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "#ScreenshotSaturday",
+      "zh": "#ScreenshotSaturday"
+    },
+    "sources": [
+      13,
+      14
+    ]
+  }
+]

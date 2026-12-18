@@ -1,0 +1,42 @@
+[
+  {
+    "platform": "bluesky",
+    "audience": "uk",
+    "days": [
+      6
+    ],
+    "from": "17:00",
+    "to": "18:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Studies disagree",
+      "zh": "研究互相矛盾"
+    },
+    "sources": [
+      15,
+      16,
+      17
+    ]
+  },
+  {
+    "platform": "bluesky",
+    "audience": "us-east",
+    "days": [
+      6
+    ],
+    "from": "17:00",
+    "to": "18:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Studies disagree",
+      "zh": "研究互相矛盾"
+    },
+    "sources": [
+      15,
+      16,
+      17
+    ]
+  }
+]

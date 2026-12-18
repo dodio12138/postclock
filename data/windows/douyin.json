@@ -1,0 +1,13 @@
+[
+  {
+    "platform": "douyin",
+    "audience": "cn",
+    "from": "20:00",
+    "to": "21:30",
+    "confidence": "C",
+    "kind": "post",
+    "sources": [
+      9
+    ]
+  }
+]

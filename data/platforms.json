@@ -1,0 +1,16 @@
+[
+  { "id": "v2ex", "name": { "en": "V2EX", "zh": "V2EX" }, "icon": "v2ex", "group": "cn", "audience": "cn", "schedule": false },
+  { "id": "bilibili", "name": { "en": "Bilibili", "zh": "B 站" }, "icon": "bilibili", "group": "video", "audience": "cn", "schedule": true },
+  { "id": "xiaohongshu", "name": { "en": "Xiaohongshu", "zh": "小红书" }, "icon": "xiaohongshu", "group": "cn", "audience": "cn", "schedule": true },
+  { "id": "douyin", "name": { "en": "Douyin", "zh": "抖音" }, "icon": "tiktok", "group": "video", "audience": "cn", "schedule": true },
+  { "id": "x", "name": { "en": "X", "zh": "X" }, "icon": "x", "group": "social", "schedule": true },
+  { "id": "bluesky", "name": { "en": "Bluesky", "zh": "Bluesky" }, "icon": "bluesky", "group": "social", "schedule": false },
+  { "id": "reddit", "name": { "en": "Reddit", "zh": "Reddit" }, "icon": "reddit", "group": "social", "schedule": false },
+  { "id": "instagram", "name": { "en": "Instagram", "zh": "Instagram" }, "icon": "instagram", "group": "social", "schedule": true },
+  { "id": "youtube", "name": { "en": "YouTube", "zh": "YouTube" }, "icon": "youtube", "group": "video", "schedule": true },
+  { "id": "tiktok", "name": { "en": "TikTok", "zh": "TikTok" }, "icon": "tiktok", "group": "video", "schedule": true },
+  { "id": "hn", "name": { "en": "Show HN", "zh": "Show HN" }, "icon": "ycombinator", "group": "launch", "schedule": false },
+  { "id": "producthunt", "name": { "en": "Product Hunt", "zh": "Product Hunt" }, "icon": "producthunt", "group": "launch", "schedule": true },
+  { "id": "steam", "name": { "en": "Steam", "zh": "Steam" }, "icon": "steam", "group": "launch", "schedule": true },
+  { "id": "itch", "name": { "en": "itch.io", "zh": "itch.io" }, "icon": "itchdotio", "group": "launch", "schedule": false }
+]

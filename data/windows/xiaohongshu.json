@@ -1,0 +1,15 @@
+[
+  {
+    "platform": "xiaohongshu",
+    "audience": "cn",
+    "from": "20:00",
+    "to": "22:00",
+    "confidence": "C",
+    "kind": "post",
+    "sources": [
+      6,
+      7,
+      8
+    ]
+  }
+]

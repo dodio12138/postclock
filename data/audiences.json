@@ -1,0 +1,13 @@
+[
+  { "id": "cn", "name": { "en": "China", "zh": "中国" }, "city": { "en": "Beijing", "zh": "北京" }, "flag": "🇨🇳", "tz": "Asia/Shanghai", "countries": ["CN"] },
+  { "id": "us-east", "name": { "en": "US East", "zh": "美东" }, "city": { "en": "New York", "zh": "纽约" }, "flag": "🇺🇸", "tz": "America/New_York", "countries": ["US", "CA"] },
+  { "id": "us-west", "name": { "en": "US West", "zh": "美西" }, "city": { "en": "Los Angeles", "zh": "洛杉矶" }, "flag": "🇺🇸", "tz": "America/Los_Angeles", "countries": ["US", "CA"] },
+  { "id": "uk", "name": { "en": "UK", "zh": "英国" }, "city": { "en": "London", "zh": "伦敦" }, "flag": "🇬🇧", "tz": "Europe/London", "countries": ["GB", "IE"] },
+  { "id": "eu-central", "name": { "en": "Central EU", "zh": "中欧" }, "city": { "en": "Berlin", "zh": "柏林" }, "flag": "🇪🇺", "tz": "Europe/Berlin", "countries": ["DE", "FR", "IT", "ES", "NL", "PL"] },
+  { "id": "jp", "name": { "en": "Japan", "zh": "日本" }, "city": { "en": "Tokyo", "zh": "东京" }, "flag": "🇯🇵", "tz": "Asia/Tokyo", "countries": ["JP"] },
+  { "id": "kr", "name": { "en": "Korea", "zh": "韩国" }, "city": { "en": "Seoul", "zh": "首尔" }, "flag": "🇰🇷", "tz": "Asia/Seoul", "countries": ["KR"] },
+  { "id": "br", "name": { "en": "Brazil", "zh": "巴西" }, "city": { "en": "São Paulo", "zh": "圣保罗" }, "flag": "🇧🇷", "tz": "America/Sao_Paulo", "countries": ["BR"] },
+  { "id": "in", "name": { "en": "India", "zh": "印度" }, "city": { "en": "Mumbai", "zh": "孟买" }, "flag": "🇮🇳", "tz": "Asia/Kolkata", "countries": ["IN"] },
+  { "id": "au-east", "name": { "en": "AU East", "zh": "澳东" }, "city": { "en": "Sydney", "zh": "悉尼" }, "flag": "🇦🇺", "tz": "Australia/Sydney", "countries": ["AU"] },
+  { "id": "global", "name": { "en": "Global (UTC)", "zh": "全球（UTC）" }, "city": { "en": "UTC", "zh": "UTC" }, "flag": "🌐", "tz": "UTC", "countries": [], "hidden": true }
+]

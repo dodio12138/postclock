@@ -1,0 +1,44 @@
+# Contributing data / 补充数据
+
+Postclock's posting windows live in `data/`. Every window needs a source link.
+Postclock 的时段数据都在 `data/` 里，每条都必须带来源链接。
+
+## Add a window / 加一个时段
+
+1. Add the source to `data/sources.json` (next free `id`, `title`, `url`, `year`, `type`: `official` / `research` / `experience`, optional `sample`).
+2. Add the window to `data/windows/<platform>.json`:
+
+```json
+{
+  "platform": "x",
+  "audience": "us-east",
+  "days": [2, 3, 4],
+  "from": "09:00",
+  "to": "13:00",
+  "confidence": "B",
+  "kind": "post",
+  "note": { "en": "Tue–Thu mornings", "zh": "周二到周四上午" },
+  "sources": [10, 11, 12]
+}
+```
+
+- **Times are in the audience's local time**, not yours. Postclock converts them, DST included.
+  时间按**受众当地时间**写，不是你的时间。换算和夏令时由代码处理。
+- `days`: ISO weekdays of the day the window *starts* (1 = Monday). Omit for every day.
+- **Crossing midnight:** write it as one window with `to` earlier than `from` (e.g. `"from": "22:00", "to": "02:00"`), or end at `"24:00"`. Don't split it in two.
+  跨午夜写成一条，`to` 早于 `from`，或用 `"24:00"` 结尾，不要拆成两条。
+- `confidence`: `A` official or large-sample data · `B` industry consensus, sources differ · `C` rule of thumb or a single source.
+- `kind`: `post` · `launch` (Show HN, Product Hunt, Steam) · `schedule` (the platform has scheduled publishing, so you need not be online).
+- A new audience goes in `data/audiences.json` with one representative IANA time zone.
+  Audiences without windows show "no data yet" in the app — that's where help is most welcome.
+
+3. Run the checks / 跑一下检查：
+
+```bash
+npm run validate
+npm test
+```
+
+## Licence / 许可
+
+Code is MIT. Data in `data/` is CC BY 4.0: by contributing you agree to release it under that licence.

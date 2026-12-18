@@ -1,0 +1,27 @@
+{
+  "_说明": "各平台推荐发帖时段。按受众所在时区写（tz），Hub「今天」页换算成你此刻所在的时间。k：对应 content/ 里 platforms 的代号，宣发页据此给草稿配时段。days：1=周一 … 7=周日，不写 = 每天。conf：A 官方/大样本，B 行业共识，C 经验之谈。改了这里，再跑 python3 timeline.py 更新报告里的按钟点表。",
+  "windows": [
+    {"p": "V2EX", "k": "v2ex", "tz": "Asia/Shanghai", "days": [ 1, 2, 3, 4, 5 ], "from": 9, "to": 11, "conf": "C", "note": "最旺"},
+    {"p": "V2EX", "k": "v2ex", "tz": "Asia/Shanghai", "days": [ 1, 2, 3, 4, 5 ], "from": 14, "to": 17.5, "conf": "C"},
+    {"p": "B 站", "k": "bilibili", "tz": "Asia/Shanghai", "from": 10, "to": 10.5, "conf": "B", "note": "定时发布"},
+    {"p": "B 站", "k": "bilibili", "tz": "Asia/Shanghai", "from": 19, "to": 20, "conf": "B", "note": "定时发布"},
+    {"p": "小红书", "k": "xiaohongshu", "tz": "Asia/Shanghai", "from": 20, "to": 22, "conf": "C"},
+    {"p": "抖音", "k": "douyin", "tz": "Asia/Shanghai", "from": 20, "to": 21.5, "conf": "C"},
+    {"p": "X", "k": "x", "tz": "America/New_York", "days": [ 2, 3, 4 ], "from": 9, "to": 13, "conf": "B"},
+    {"p": "Instagram", "k": "instagram", "tz": "America/New_York", "days": [ 2, 3, 4 ], "from": 9, "to": 15, "conf": "B"},
+    {"p": "Reddit", "k": "reddit", "tz": "America/New_York", "days": [ 2, 3 ], "from": 7, "to": 10, "conf": "C", "note": "先看版块规则"},
+    {"p": "#ScreenshotSaturday", "k": "x", "tz": "America/New_York", "days": [ 6 ], "from": 9, "to": 12, "conf": "C"},
+    {"p": "Bluesky", "k": "bluesky", "tz": "Europe/London", "days": [ 6 ], "from": 17, "to": 18, "conf": "C", "note": "欧洲"},
+    {"p": "Bluesky", "k": "bluesky", "tz": "America/New_York", "days": [ 6 ], "from": 17, "to": 18, "conf": "C", "note": "美东"},
+    {"p": "YouTube 长视频", "k": "youtube", "tz": "America/New_York", "days": [ 7 ], "from": 10, "to": 11, "conf": "C"},
+    {"p": "YouTube 长视频", "k": "youtube", "tz": "America/New_York", "days": [ 1, 2, 3, 4, 5 ], "from": 14, "to": 16, "conf": "C"},
+    {"p": "YouTube Shorts", "k": "youtube", "tz": "America/New_York", "days": [ 5 ], "from": 16, "to": 18, "conf": "C"},
+    {"p": "TikTok", "k": "tiktok", "tz": "America/New_York", "days": [ 1, 2, 3, 4, 5 ], "from": 14, "to": 18, "conf": "C"},
+    {"p": "TikTok", "k": "tiktok", "tz": "America/New_York", "days": [ 6, 7 ], "from": 9, "to": 10, "conf": "C"},
+    {"p": "itch.io 站外宣传", "k": "itch", "tz": "America/New_York", "from": 9, "to": 12, "conf": "C"},
+    {"p": "Show HN", "k": "hn", "tz": "UTC", "days": [ 1 ], "from": 0, "to": 1, "conf": "A", "note": "上线"},
+    {"p": "Show HN", "k": "hn", "tz": "UTC", "days": [ 6, 7 ], "from": 12, "to": 16, "conf": "A", "note": "上线"},
+    {"p": "Product Hunt", "k": "producthunt", "tz": "America/Los_Angeles", "from": 0, "to": 1, "conf": "B", "note": "上线，00:01 PT"},
+    {"p": "Steam", "k": "steam", "tz": "America/Los_Angeles", "days": [ 1, 3 ], "from": 10, "to": 11, "conf": "A", "note": "上线"}
+  ]
+}

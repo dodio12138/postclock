@@ -1,0 +1,21 @@
+[
+  {
+    "platform": "reddit",
+    "audience": "us-east",
+    "days": [
+      2,
+      3
+    ],
+    "from": "07:00",
+    "to": "10:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Check subreddit rules first",
+      "zh": "先看版块规则"
+    },
+    "sources": [
+      18
+    ]
+  }
+]

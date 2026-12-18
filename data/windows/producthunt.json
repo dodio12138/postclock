@@ -1,0 +1,18 @@
+[
+  {
+    "platform": "producthunt",
+    "audience": "us-west",
+    "from": "00:00",
+    "to": "01:00",
+    "confidence": "B",
+    "kind": "launch",
+    "note": {
+      "en": "Launch at 00:01 PT for the full day",
+      "zh": "00:01 PT 上线吃满 24 小时"
+    },
+    "sources": [
+      28,
+      30
+    ]
+  }
+]

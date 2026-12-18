@@ -1,0 +1,63 @@
+[
+  {
+    "platform": "youtube",
+    "audience": "us-east",
+    "days": [
+      7
+    ],
+    "from": "10:00",
+    "to": "11:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Long-form",
+      "zh": "长视频"
+    },
+    "sources": [
+      19,
+      20
+    ]
+  },
+  {
+    "platform": "youtube",
+    "audience": "us-east",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "14:00",
+    "to": "16:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Long-form",
+      "zh": "长视频"
+    },
+    "sources": [
+      19,
+      20
+    ]
+  },
+  {
+    "platform": "youtube",
+    "audience": "us-east",
+    "days": [
+      5
+    ],
+    "from": "16:00",
+    "to": "18:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Shorts",
+      "zh": "Shorts"
+    },
+    "sources": [
+      11,
+      19
+    ]
+  }
+]

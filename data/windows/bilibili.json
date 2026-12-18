@@ -1,0 +1,33 @@
+[
+  {
+    "platform": "bilibili",
+    "audience": "cn",
+    "from": "10:00",
+    "to": "10:30",
+    "confidence": "B",
+    "kind": "schedule",
+    "note": {
+      "en": "Use scheduled publishing",
+      "zh": "用定时发布"
+    },
+    "sources": [
+      4,
+      5
+    ]
+  },
+  {
+    "platform": "bilibili",
+    "audience": "cn",
+    "from": "19:00",
+    "to": "20:00",
+    "confidence": "B",
+    "kind": "schedule",
+    "note": {
+      "en": "Use scheduled publishing",
+      "zh": "用定时发布"
+    },
+    "sources": [
+      4
+    ]
+  }
+]

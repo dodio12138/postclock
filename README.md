@@ -1,0 +1,30 @@
+# Postclock
+
+**When to post, in your time zone.** Open it and it tells you which platforms are in a good posting window right now, when the next one starts, and draws the day as a 24-hour dial.
+
+Best-time-to-post articles are written in the poster's local time. If you live in London and want Beijing or New York to see your post, you have to convert time zones, DST and weekdays yourself (Beijing Monday 09:00 = London Monday 01:00 = New York Sunday 20:00). Postclock does that for you.
+
+- **Now** — what is live, how long is left, and a countdown to the next window.
+- **Dial** — one circle is your local day; each ring is a platform; arc brightness is how reliable the advice is (A / B / C).
+- **Audience** — "where I am" and "who I want to reach" are separate choices.
+- **Shareable** — every filter is in the URL; the recipient sees the same filters in *their* time zone.
+
+No backend, no accounts, no tracking. Every window is labelled with its sources and confidence; C means rule of thumb.
+
+```bash
+npm install
+npm run dev       # local dev server
+npm test          # time-zone tests
+npm run validate  # data checks
+npm run build     # static site in dist/
+```
+
+Data: see [CONTRIBUTING.md](CONTRIBUTING.md). Code MIT, data CC BY 4.0.
+
+---
+
+## 中文
+
+**发帖时钟**：打开就告诉你，此刻哪些平台正在推荐时段、下一个好时段几点开始、还有多久，并把一天画成 24 小时表盘。时段按受众当地时间存，按你所在的时区显示，夏令时自动处理。每条时段都标可靠度和来源。
+
+开发文档见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)，补数据见 [CONTRIBUTING.md](CONTRIBUTING.md)。

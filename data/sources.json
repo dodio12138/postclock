@@ -1,0 +1,289 @@
+[
+  {
+    "id": 1,
+    "title": "V2EX 在线人数统计（2019）",
+    "url": "https://v2ex.com/t/579484",
+    "year": 2019,
+    "type": "research"
+  },
+  {
+    "id": 2,
+    "title": "V2EX 排序讨论（2021）",
+    "url": "https://www.v2ex.com/t/786422",
+    "year": 2021,
+    "type": "experience"
+  },
+  {
+    "id": 3,
+    "title": "V2EX 最热",
+    "url": "https://www.v2ex.com/?tab=hot",
+    "type": "experience"
+  },
+  {
+    "id": 4,
+    "title": "IT之家 B 站视频播客数据（仅搜索摘要）",
+    "url": "https://www.ithome.com/0/940/467.htm",
+    "type": "experience"
+  },
+  {
+    "id": 5,
+    "title": "B 站流量规则专栏（仅搜索摘要）",
+    "url": "https://www.bilibili.com/read/cv46159672",
+    "type": "experience"
+  },
+  {
+    "id": 6,
+    "title": "知乎·小红书发布时间",
+    "url": "https://zhuanlan.zhihu.com/p/1910625027168122561",
+    "type": "experience"
+  },
+  {
+    "id": 7,
+    "title": "运营喵",
+    "url": "https://www.yymiao.cn/zhishi/6740.html",
+    "type": "experience"
+  },
+  {
+    "id": 8,
+    "title": "闪控猫",
+    "url": "https://shankongmao.com/content/news/2097",
+    "year": 2097,
+    "type": "experience"
+  },
+  {
+    "id": 9,
+    "title": "抖音经验视频",
+    "url": "https://www.douyin.com/shipin/7369856185941428262",
+    "type": "experience"
+  },
+  {
+    "id": 10,
+    "title": "Sprout Social 2026",
+    "url": "https://sproutsocial.com/insights/best-times-to-post-on-social-media/",
+    "year": 2026,
+    "type": "research"
+  },
+  {
+    "id": 11,
+    "title": "Buffer 2026",
+    "url": "https://buffer.com/resources/best-time-to-post-social-media",
+    "year": 2026,
+    "type": "research"
+  },
+  {
+    "id": 12,
+    "title": "Hootsuite",
+    "url": "https://blog.hootsuite.com/best-time-to-post-on-social-media/",
+    "more": [
+      "https://www.socialmediatoday.com/news/hootsuite-best-posting-times-social-platforms-2025/742080/"
+    ],
+    "type": "research"
+  },
+  {
+    "id": 13,
+    "title": "itch.io 论坛",
+    "url": "https://itch.io/post/424927",
+    "type": "experience"
+  },
+  {
+    "id": 14,
+    "title": "Bugnet",
+    "url": "https://bugnet.io/blog/how-to-use-screenshot-saturday-effectively",
+    "type": "experience"
+  },
+  {
+    "id": 15,
+    "title": "Buffer Bluesky",
+    "url": "https://buffer.com/resources/best-time-to-post-on-bluesky/",
+    "sample": 3000000,
+    "type": "research"
+  },
+  {
+    "id": 16,
+    "title": "SocialPilot Bluesky",
+    "url": "https://www.socialpilot.co/blog/best-time-to-post-on-bluesky",
+    "type": "experience"
+  },
+  {
+    "id": 17,
+    "title": "Metricool",
+    "url": "https://metricool.com/best-time-to-post-bluesky/",
+    "type": "experience"
+  },
+  {
+    "id": 18,
+    "title": "webtonic.io",
+    "url": "https://www.webtonic.io/blog/best-times-to-post-on-reddit-for-maximum-engagement",
+    "more": [
+      "https://postpone.app/blog/best-time-to-post-on-reddit"
+    ],
+    "type": "experience"
+  },
+  {
+    "id": 19,
+    "title": "Buffer YouTube",
+    "url": "https://buffer.com/resources/best-time-to-post-on-youtube/",
+    "type": "research"
+  },
+  {
+    "id": 20,
+    "title": "socialpilot.co",
+    "url": "https://www.socialpilot.co/insights/best-time-to-post-on-youtube",
+    "more": [
+      "https://sproutsocial.com/insights/best-times-to-post-on-youtube/"
+    ],
+    "type": "experience"
+  },
+  {
+    "id": 21,
+    "title": "Hootsuite TikTok",
+    "url": "https://blog.hootsuite.com/best-time-to-post-on-tiktok",
+    "type": "research"
+  },
+  {
+    "id": 22,
+    "title": "Show HN by the Numbers（2026-04）",
+    "url": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers/",
+    "year": 2026,
+    "sample": 188000,
+    "type": "research"
+  },
+  {
+    "id": 23,
+    "title": "Myriade",
+    "url": "https://hn.jakechampion.name/reader/https://www.myriade.ai/blogs/when-is-it-the-best-time-to-post-on-show-hn",
+    "type": "experience"
+  },
+  {
+    "id": 24,
+    "title": "news.ycombinator.com",
+    "url": "https://news.ycombinator.com/showhn.html",
+    "type": "official"
+  },
+  {
+    "id": 25,
+    "title": "righto.com",
+    "url": "https://www.righto.com/2013/11/how-hacker-news-ranking-really-works.html",
+    "year": 2013,
+    "type": "experience"
+  },
+  {
+    "id": 26,
+    "title": "news.ycombinator.com",
+    "url": "https://news.ycombinator.com/item?id=26998308",
+    "type": "official"
+  },
+  {
+    "id": 27,
+    "title": "blog.alcazarsec.com",
+    "url": "https://blog.alcazarsec.com/tech/posts/best-time-to-post-on-hacker-news",
+    "type": "experience"
+  },
+  {
+    "id": 28,
+    "title": "producthunt.com",
+    "url": "https://www.producthunt.com/discussions/whats-the-best-time-to-launch-your-product-on-product-hunt",
+    "more": [
+      "https://www.producthunt.com/p/producthunt/changelog-september-2-changelog-draft-launches-and-scheduling-updates"
+    ],
+    "type": "official"
+  },
+  {
+    "id": 29,
+    "title": "producthunt.com",
+    "url": "https://www.producthunt.com/launch/preparing-for-launch",
+    "type": "official"
+  },
+  {
+    "id": 30,
+    "title": "producthunt.com",
+    "url": "https://www.producthunt.com/p/databox/best-day-to-launch-on-product-hunt-here-s-what-4-962-launches-in-2026-actually-show-2",
+    "year": 2026,
+    "sample": 4962,
+    "type": "research"
+  },
+  {
+    "id": 31,
+    "title": "itch.io",
+    "url": "https://itch.io/t/5098841/most-recent-new-popular-algorithm",
+    "type": "experience"
+  },
+  {
+    "id": 32,
+    "title": "itch.io",
+    "url": "https://itch.io/t/4379248/how-are-metrics-weighted-for-popular-and-new-popular",
+    "type": "experience"
+  },
+  {
+    "id": 33,
+    "title": "howtomarketagame.com",
+    "url": "https://howtomarketagame.com/2025/05/12/benchmark-itch-io-traffic/",
+    "year": 2025,
+    "type": "experience"
+  },
+  {
+    "id": 34,
+    "title": "partner.steamgames.com",
+    "url": "https://partner.steamgames.com/doc/store/release_dates?l=english",
+    "type": "official"
+  },
+  {
+    "id": 35,
+    "title": "howtomarketagame.com",
+    "url": "https://howtomarketagame.com/2023/02/14/whats-the-best-day-to-release-an-indie-game/",
+    "year": 2023,
+    "type": "experience"
+  },
+  {
+    "id": 36,
+    "title": "newsletter.gamediscover.co",
+    "url": "https://newsletter.gamediscover.co/p/whats-the-best-timing-to-release",
+    "type": "experience"
+  },
+  {
+    "id": 37,
+    "title": "partner.steamgames.com",
+    "url": "https://partner.steamgames.com/doc/marketing/upcoming_events?l=english",
+    "more": [
+      "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027"
+    ],
+    "type": "official"
+  },
+  {
+    "id": 38,
+    "title": "docs.crazygames.com",
+    "url": "https://docs.crazygames.com",
+    "type": "official"
+  },
+  {
+    "id": 39,
+    "title": "gamespress.com",
+    "url": "https://www.gamespress.com/DEVELOPER-FIRST-BROWSER-GAME-PLATFORM-CRAZYGAMES-CELEBRATES-TENTH-ANNI",
+    "type": "experience"
+  },
+  {
+    "id": 40,
+    "title": "itch.io",
+    "url": "https://itch.io/devlog/1470465/crazygames-basic-launch.amp",
+    "type": "experience"
+  },
+  {
+    "id": 41,
+    "title": "sdk.poki.com",
+    "url": "https://sdk.poki.com/releaseprocess",
+    "type": "official"
+  },
+  {
+    "id": 42,
+    "title": "developer.chrome.com",
+    "url": "https://developer.chrome.com/docs/webstore/review-process",
+    "type": "official"
+  },
+  {
+    "id": 43,
+    "title": "developer.chrome.com",
+    "url": "https://developer.chrome.com/blog/cws-review-updates-2026",
+    "year": 2026,
+    "type": "official"
+  }
+]

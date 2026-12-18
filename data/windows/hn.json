@@ -1,0 +1,42 @@
+[
+  {
+    "platform": "hn",
+    "audience": "global",
+    "days": [
+      1
+    ],
+    "from": "00:00",
+    "to": "01:00",
+    "confidence": "A",
+    "kind": "launch",
+    "note": {
+      "en": "Best odds of 50+ points",
+      "zh": "50 分以上概率最高"
+    },
+    "sources": [
+      22,
+      25
+    ]
+  },
+  {
+    "platform": "hn",
+    "audience": "global",
+    "days": [
+      6,
+      7
+    ],
+    "from": "12:00",
+    "to": "16:00",
+    "confidence": "A",
+    "kind": "launch",
+    "note": {
+      "en": "Weekend posts succeed more often",
+      "zh": "周末单帖成功率高"
+    },
+    "sources": [
+      22,
+      23,
+      27
+    ]
+  }
+]

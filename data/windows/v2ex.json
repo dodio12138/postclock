@@ -1,0 +1,44 @@
+[
+  {
+    "platform": "v2ex",
+    "audience": "cn",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "09:00",
+    "to": "11:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Busiest",
+      "zh": "最旺"
+    },
+    "sources": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "platform": "v2ex",
+    "audience": "cn",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "14:00",
+    "to": "17:30",
+    "confidence": "C",
+    "kind": "post",
+    "sources": [
+      1
+    ]
+  }
+]

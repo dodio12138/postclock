@@ -1,0 +1,19 @@
+[
+  {
+    "platform": "itch",
+    "audience": "us-east",
+    "from": "09:00",
+    "to": "12:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Off-site promotion; no itch timing data",
+      "zh": "站外宣传；itch 本身没有时间数据"
+    },
+    "sources": [
+      31,
+      32,
+      33
+    ]
+  }
+]
