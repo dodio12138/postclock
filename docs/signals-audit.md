@@ -12,25 +12,34 @@ Fixed:
 - Source 4 pointed at an unrelated Bilibili earnings note. It now points to the article quoting Bilibili's own video-podcast handbook (playback peaks on weekdays at 12:00 and 21–22; publish 2 hours earlier).
 - Source 8's year was the URL's article id (2097). It was published in 2026.
 
-## Windows the sources don't fully support
+## Windows the sources didn't fully support
 
-These windows were left unchanged. Each needs a decision or a better source.
+### Fixed (2026-12-18)
 
-| Window | Problem |
+| Window | Change | Why |
+|---|---|---|
+| bilibili China, 10:00–10:30 and 19:00–20:00 | Weekdays only | The handbook's 12:00 and 21–22 peaks are weekday peaks. |
+| bilibili China, weekends | New: 08:00–09:00, B | The handbook's weekend peak is 10–11, and it says to publish 2 hours early. |
+| x US East, Tue–Thu | 09:00–13:00 → 09:00–11:00 | Buffer and Hootsuite agree on 9–11. |
+| x US East, Saturday | 09:00–12:00 → 08:00–10:00; source 14 (gone) → Hootsuite | Hootsuite gives Saturday 8–10. The other cited source gives no time. |
+| x Central Europe | 22:00–24:00 → 22:00–23:00 | The data covers 22–23 only. |
+| Japan: x, instagram, tiktok | B → C | All Japanese sources are guideline tables or unsourced claims. |
+| x Japan, evening | 20:00–22:00 → 18:00–22:00 | Sources 44 and 46 both start at 18:00. |
+| instagram Japan, weekday evening | 20:00–22:00 → 19:00–22:00 | Source 48 says 19–22. |
+| instagram Japan, weekends | 10:00–11:00 → 09:00–12:00 | Sources 47 (9–11) and 48 (10–12). |
+| steam, Mon/Wed 10–11 PT | A → B | Nothing measured; two sources agree on weekday mornings PT. |
+| youtube Australia, 18–20 | Added "engagement low" (C, Agorapulse) | Agorapulse's data finds Australian YouTube engagement higher in the morning; the window's own source has no data. Shows at 35% strength. |
+
+### Left as is
+
+| Window | Why |
 |---|---|
-| youtube US East, weekdays 14–16 | SocialPilot says 2–4 PM is best; Buffer (1.8M videos) finds weekday early afternoons the weakest for long-form. Rated "medium". |
-| tiktok US East, weekdays 14–18 | Hootsuite's Tuesday and Thursday peaks fall outside the window. Rated "medium". |
-| youtube US East, Fri 16–18 | Buffer's Friday 4 p.m. peak is for Shorts only. |
-| x US East, Sat 9–12 | Neither cited source supports it; one is gone (404). Hootsuite, which this window doesn't cite, gives Sat 8–10. |
-| x US East, Tue–Thu 9–13 | Buffer and Hootsuite back 9–11; Sprout puts the peak at 12–18. |
-| reddit US East, Tue/Wed 7–10 | Its only source has no method, and its own FAQ says 7–9. |
-| bilibili China, 10:00–10:30 | Built on the weekday noon peak, but the window runs every day; it should probably be weekdays only. |
-| Japan: x, instagram, tiktok, youtube | Every Japanese source is a guideline table or an unsourced claim. B confidence is too high. Ranges also differ (x: 7–8 / 12 / 18; tiktok 18–23; weekend instagram 9–11 or 10–12). |
-| steam, Mon/Wed 10–11 PT, confidence A | Nothing measured backs the time. Steamworks only advises against weekend releases. |
-| itch | No source measured timing. |
-| youtube Australia, 18–20 | Agorapulse finds Australian YouTube engagement higher in the morning. |
-| x Central Europe, 22–24 | Supported only for video posts and only until 23:00. Another section says mornings are best. |
-| instagram Central Europe, evenings | Support comes mainly from France; another dataset favours 15:00 and 18:00 on weekdays. |
-| linkedin Central Europe, Fri | Iconosquare's Friday peak is 13–16, not 14–17. |
+| youtube US East, weekdays 14–16; tiktok US East, weekdays 14–18 | Sources conflict, so they're already rated "medium" (65%). |
+| youtube US East, Fri 16–18 | Supported for Shorts, which its note already says. |
+| reddit US East, Tue/Wed 7–10 | Its only source has no method and gives both 7–9 and 7–10. Already C. |
+| tiktok Japan, 21–23 | It's the overlap of all three sources (18–23, 21–23, 20–25). Now C. |
+| itch | No source measured timing; already C, and its note says so. |
+| instagram Central Europe, evenings | Backed by 900k French posts; the dissenting section's dataset is unidentified. |
+| linkedin Central Europe, Tue–Fri 14–17 | Only Friday differs (13–16), and it overlaps. |
 
 Unopenable: sources 5 (CAPTCHA), 6 (403), 7 (timeout), 14 (gone).

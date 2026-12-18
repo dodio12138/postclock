@@ -23,6 +23,42 @@
           4
         ]
       }
+    ],
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "platform": "bilibili",
+    "audience": "cn",
+    "from": "08:00",
+    "to": "09:00",
+    "confidence": "B",
+    "kind": "schedule",
+    "note": {
+      "en": "Weekend peak is 10–11; publish 2 hours early",
+      "zh": "周末 10–11 点高峰，提前 2 小时发"
+    },
+    "sources": [
+      4
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "B",
+        "sources": [
+          4
+        ]
+      }
+    ],
+    "days": [
+      6,
+      7
     ]
   },
   {
@@ -48,6 +84,13 @@
           4
         ]
       }
+    ],
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
     ]
   }
 ]

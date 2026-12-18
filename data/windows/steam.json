@@ -8,7 +8,7 @@
     ],
     "from": "10:00",
     "to": "11:00",
-    "confidence": "A",
+    "confidence": "B",
     "kind": "launch",
     "note": {
       "en": "Default 10:00 PT; avoid Tuesdays and sales",

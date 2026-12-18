@@ -148,11 +148,22 @@
     "confidence": "C",
     "kind": "post",
     "note": {
-      "en": "After-work evening",
-      "zh": "下班后晚上"
+      "en": "Practitioner advice; Agorapulse data finds mornings stronger",
+      "zh": "经验建议；Agorapulse 数据显示上午更好"
     },
     "sources": [
+      52,
       64
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "low",
+        "confidence": "C",
+        "sources": [
+          52
+        ]
+      }
     ]
   }
 ]

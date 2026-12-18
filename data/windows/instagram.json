@@ -40,7 +40,7 @@
     ],
     "from": "07:00",
     "to": "09:00",
-    "confidence": "B",
+    "confidence": "C",
     "kind": "post",
     "note": {
       "en": "weekday commute",
@@ -63,7 +63,7 @@
     ],
     "from": "12:00",
     "to": "13:00",
-    "confidence": "B",
+    "confidence": "C",
     "kind": "post",
     "note": {
       "en": "weekday lunch",
@@ -94,9 +94,9 @@
       4,
       5
     ],
-    "from": "20:00",
+    "from": "19:00",
     "to": "22:00",
-    "confidence": "B",
+    "confidence": "C",
     "kind": "post",
     "note": {
       "en": "weekday evening peak",
@@ -115,9 +115,9 @@
       6,
       7
     ],
-    "from": "10:00",
-    "to": "11:00",
-    "confidence": "B",
+    "from": "09:00",
+    "to": "12:00",
+    "confidence": "C",
     "kind": "post",
     "note": {
       "en": "weekend late morning",
