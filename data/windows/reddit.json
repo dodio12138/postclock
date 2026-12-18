@@ -16,6 +16,16 @@
     },
     "sources": [
       18
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          18
+        ]
+      }
     ]
   }
 ]

@@ -21,6 +21,16 @@
       1,
       2,
       3
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          1
+        ]
+      }
     ]
   },
   {
@@ -39,6 +49,16 @@
     "kind": "post",
     "sources": [
       1
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          1
+        ]
+      }
     ]
   }
 ]

@@ -149,7 +149,7 @@ function render(now: number, live: Occ[], next: Occ[]) {
       </button>`
     : '';
 
-  const list = next.slice(1, 7);
+  const list = next.slice(1, 13);
   const listHtml = list.length
     ? `<h2 class="label">${esc(t.upNext)}</h2><ol class="upcoming">${list
         .map(
@@ -185,7 +185,7 @@ export function tick() {
     .sort((a, b) => Number(phaseAt(b, now) === 'core') - Number(phaseAt(a, now) === 'core') || level(b, now) - level(a, now));
   const next = occs.filter((o) => o.start - o.rin > now);
   const sig = `${state.lang}|${state.me}|${editingTz}|${live.map((o) => o.key + o.start + phaseAt(o, now)).join()}|${next
-    .slice(0, 7)
+    .slice(0, 13)
     .map((o) => o.key + o.start)
     .join()}|${wallAt(now, state.me).weekday}`;
   if (sig !== signature) {

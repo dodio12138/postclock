@@ -15,6 +15,17 @@
       10,
       11,
       12
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "B",
+        "sources": [
+          10,
+          11
+        ]
+      }
     ]
   },
   {
@@ -61,6 +72,16 @@
     "sources": [
       47,
       48
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          47
+        ]
+      }
     ]
   },
   {
@@ -126,6 +147,17 @@
     "sources": [
       51,
       53
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          51,
+          53
+        ]
+      }
     ]
   },
   {
@@ -148,6 +180,16 @@
     },
     "sources": [
       51
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          51
+        ]
+      }
     ]
   },
   {
@@ -163,6 +205,16 @@
     },
     "sources": [
       51
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          51
+        ]
+      }
     ]
   },
   {
@@ -179,6 +231,24 @@
     "sources": [
       56,
       57
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          57
+        ]
+      },
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          56
+        ]
+      }
     ]
   },
   {
@@ -198,6 +268,16 @@
     },
     "sources": [
       60
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          60
+        ]
+      }
     ]
   },
   {
@@ -220,6 +300,16 @@
     },
     "sources": [
       60
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          60
+        ]
+      }
     ]
   },
   {
@@ -242,6 +332,16 @@
     "sources": [
       61,
       62
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          61
+        ]
+      }
     ]
   },
   {
@@ -261,6 +361,16 @@
     "sources": [
       61,
       63
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "B",
+        "sources": [
+          61
+        ]
+      }
     ]
   }
 ]

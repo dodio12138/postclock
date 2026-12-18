@@ -33,6 +33,7 @@ const TEXT = {
     wanted: '最缺',
     winTitle: '全部时段',
     when: '当地时间',
+    measured: '来源测了什么',
     srcTitle: '全部来源',
     used: '被 {n} 条时段引用',
     sample: '样本 {n}',
@@ -64,6 +65,7 @@ const TEXT = {
     wanted: 'wanted',
     winTitle: 'All windows',
     when: 'Local time',
+    measured: 'What sources measured',
     srcTitle: 'All sources',
     used: 'cited by {n} window(s)',
     sample: 'sample {n}',
@@ -109,11 +111,12 @@ function render() {
           return `<tr><td style="--c: var(--g-${p.group})">${iconSvg(p.icon)} ${esc(p.name[lang])}</td>
             <td>${esc(fmtDays(w.days, s))}</td><td class="num">${w.from}–${w.to}</td>
             <td><span class="conf conf-${w.confidence}">${w.confidence}</span></td>
-            <td class="muted">${w.note ? esc(w.note[lang]) : ''}</td><td>${src}</td></tr>`;
+            <td class="muted">${w.note ? esc(w.note[lang]) : ''}</td>
+            <td class="muted">${(w.signals ?? []).map((g) => `${esc(s.metrics[g.metric])} ${esc(s.levels[g.level])}`).join(' · ') || esc(s.metrics.overall)}</td><td>${src}</td></tr>`;
         })
         .join('');
       return `<h3>${a.flag} ${esc(a.name[lang])} <span class="muted">· ${esc(a.tz)}</span></h3>
-        <div class="doc-scroll"><table class="wins"><thead><tr><th></th><th></th><th>${t.when}</th><th></th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        <div class="doc-scroll"><table class="wins"><thead><tr><th></th><th></th><th>${t.when}</th><th></th><th></th><th>${t.measured}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
     })
     .join('');
 

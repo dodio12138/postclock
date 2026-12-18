@@ -20,6 +20,17 @@
     "sources": [
       10,
       21
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "mid",
+        "confidence": "C",
+        "sources": [
+          10,
+          21
+        ]
+      }
     ]
   },
   {
@@ -39,6 +50,16 @@
     },
     "sources": [
       11
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          11
+        ]
+      }
     ]
   },
   {
@@ -72,6 +93,16 @@
     "sources": [
       58,
       59
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          59
+        ]
+      }
     ]
   },
   {
@@ -88,6 +119,16 @@
     "sources": [
       58,
       59
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "mid",
+        "confidence": "C",
+        "sources": [
+          59
+        ]
+      }
     ]
   },
   {
@@ -110,6 +151,16 @@
     },
     "sources": [
       61
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          61
+        ]
+      }
     ]
   },
   {
@@ -130,6 +181,16 @@
     },
     "sources": [
       61
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          61
+        ]
+      }
     ]
   }
 ]

@@ -16,6 +16,17 @@
     "sources": [
       19,
       20
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          19,
+          20
+        ]
+      }
     ]
   },
   {
@@ -39,6 +50,17 @@
     "sources": [
       19,
       20
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "mid",
+        "confidence": "C",
+        "sources": [
+          19,
+          20
+        ]
+      }
     ]
   },
   {
@@ -58,6 +80,17 @@
     "sources": [
       11,
       19
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          11,
+          19
+        ]
+      }
     ]
   },
   {
@@ -88,6 +121,16 @@
     },
     "sources": [
       52
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          52
+        ]
+      }
     ]
   },
   {

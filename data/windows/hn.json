@@ -16,6 +16,16 @@
     "sources": [
       22,
       25
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          22
+        ]
+      }
     ]
   },
   {
@@ -37,6 +47,17 @@
       22,
       23,
       27
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "B",
+        "sources": [
+          22,
+          23
+        ]
+      }
     ]
   }
 ]

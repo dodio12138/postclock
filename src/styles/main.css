@@ -610,6 +610,76 @@ summary .ghost[aria-pressed='true'] { color: var(--text); }
   .globe-slot { width: 104px; }
 }
 
+/* ---------- one screen on desktop: three columns, no page scroll ---------- */
+@media (min-width: 1000px) and (min-height: 600px) {
+  body:has(> .layout) { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+  .top { width: 100%; max-width: 1480px; padding: 12px 24px 0; }
+  .layout {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1480px;
+    padding: 12px 24px 6px;
+    gap: 0 24px;
+    grid-template-columns: 268px minmax(0, 1fr) 236px;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'now dial filters';
+    align-items: stretch;
+  }
+  /* Now: the list below takes what room is left and shows as many windows as fit */
+  .now { min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .now > * { flex: none; }
+  .now > .live { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  .now > .upcoming { flex: 1 1 0; min-height: 0; overflow: hidden; align-content: start;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); }
+  .whereami { font-size: 17px; margin-bottom: 12px; }
+  .live { margin-bottom: 10px; }
+  .cards { gap: 8px; }
+  .card { padding: 10px 12px; gap: 4px; }
+  .card-top { font-size: 16px; }
+  .hero { padding: 12px 14px; margin-bottom: 12px; }
+  .hero-line { font-size: 20px; gap: 8px; }
+  .hero-line .icon { width: 20px; height: 20px; }
+  .cd-digits { font-size: 30px; }
+  .upcoming button { padding: 4px 6px; gap: 6px; font-size: 14px; }
+  .up-time { width: 78px; }
+  .upcoming .kind { display: none; }
+  /* filters scroll on their own only if a very short screen can't hold them */
+  .filters { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .dial-col { position: static; display: flex; flex-direction: column; min-height: 0; }
+  .dial-col > .view { flex: 1; min-height: 0; }
+  #dial:not([hidden]) { display: flex; flex-direction: column; }
+  .dial-wrap { flex: 1; min-height: 0; width: 100%; aspect-ratio: auto; }
+  .days { margin-top: 8px; }
+  #convert { overflow: auto; }
+  #week:not([hidden]) { display: flex; flex-direction: column; }
+  .wk-scroll { flex: 1; min-height: 0; overflow: hidden; padding: 0; }
+  .wk-legend { flex: none; margin-top: 6px; }
+  .wk-grid { height: 100%; min-width: 0; grid-template-columns: 30px repeat(7, minmax(0, 1fr)); grid-template-rows: auto repeat(24, minmax(0, 1fr)); gap: 2px; }
+  .wk-cell { height: auto; min-height: 0; }
+  .wk-hour { line-height: 1; align-self: center; }
+  .aud-row { grid-template-columns: minmax(0, 1fr); }
+  .globe-slot { width: 88px; justify-self: center; order: -1; }
+  .pills, .chips { gap: 4px; }
+  .filter-block { margin-bottom: 12px; }
+  .filters details summary { padding: 2px 0; }
+  .filters details { margin-bottom: 4px; }
+  .nodata-note { margin: 6px 0 0; font-size: 12px; }
+  /* not enough width for the countdown next to each upcoming name */
+  .up-in { display: none; }
+  .pill, .chip { padding: 2px 8px; font-size: 13px; gap: 4px; }
+  .foot { width: 100%; max-width: 1480px; padding: 0 24px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .foot p { margin: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (min-width: 1280px) and (min-height: 600px) {
+  .layout { grid-template-columns: 320px minmax(0, 1fr) 288px; gap: 0 32px; }
+  .globe-slot { width: 124px; }
+}
+@media (min-width: 1440px) and (min-height: 600px) {
+  .layout { grid-template-columns: 360px minmax(0, 1fr) 300px; }
+  .up-in { display: inline; }
+}
+
 /* ---------- docs page ---------- */
 .home { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
 .top .home + #lang { margin-left: auto; }

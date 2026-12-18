@@ -18,6 +18,16 @@
     },
     "sources": [
       55
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          55
+        ]
+      }
     ]
   },
   {
@@ -38,6 +48,16 @@
     },
     "sources": [
       61
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          61
+        ]
+      }
     ]
   },
   {
@@ -60,6 +80,16 @@
     },
     "sources": [
       61
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          61
+        ]
+      }
     ]
   }
 ]

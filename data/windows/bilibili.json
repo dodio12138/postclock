@@ -13,6 +13,16 @@
     "sources": [
       4,
       5
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "B",
+        "sources": [
+          4
+        ]
+      }
     ]
   },
   {
@@ -28,6 +38,16 @@
     },
     "sources": [
       4
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "B",
+        "sources": [
+          4
+        ]
+      }
     ]
   }
 ]
