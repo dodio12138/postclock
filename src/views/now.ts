@@ -59,7 +59,7 @@ function tzEditor(): string {
     .map((z) => `<option value="${z}">`)
     .join('');
   return `<span class="tz-edit">
-    <input id="tz-input" list="tz-list" value="${esc(state.me)}" placeholder="${esc(t.tzPlaceholder)}" autocomplete="off" spellcheck="false" />
+    <input id="tz-input" class="field" list="tz-list" value="${esc(state.me)}" placeholder="${esc(t.tzPlaceholder)}" autocomplete="off" spellcheck="false" />
     <datalist id="tz-list">${opts}</datalist>
     <button class="ghost" data-tz-auto>${esc(t.auto)}</button>
   </span>`;

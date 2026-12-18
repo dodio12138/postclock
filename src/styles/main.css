@@ -113,15 +113,92 @@ a { color: inherit; }
   color: var(--muted);
 }
 
-.ghost {
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-  transition: color .2s var(--ease), border-color .2s var(--ease);
+
+/* ---------- controls: one set of sizes, shapes and states for every button, tab, chip and field ---------- */
+:root {
+  --ctl-h: 32px;      /* buttons, tabs, day buttons, fields */
+  --ctl-h-sm: 26px;   /* chips, pills, "all" toggles */
+  --ctl-r: 999px;
+  --ctl-fs: 14px;
+  --ctl-fs-sm: 13px;
+  --ctl-px: 12px;
+  --ctl-px-sm: 9px;
+  --ctl-t: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), opacity .2s var(--ease);
 }
-.ghost:hover { color: var(--text); border-color: var(--faint); }
-.ghost.small { padding: 1px 8px; font-size: 12px; }
+@media (pointer: coarse), (max-width: 900px) {
+  :root { --ctl-h: 36px; --ctl-h-sm: 30px; }
+}
+
+.ghost, .pill, .chip, .days button, .tabs, .field {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--ctl-h);
+  padding: 0 var(--ctl-px);
+  border: 1px solid var(--line);
+  border-radius: var(--ctl-r);
+  font-size: var(--ctl-fs);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--muted);
+  background: transparent;
+  transition: var(--ctl-t);
+}
+.ghost.small, .pill, .chip { height: var(--ctl-h-sm); padding: 0 var(--ctl-px-sm); font-size: var(--ctl-fs-sm); gap: 5px; }
+.icon-btn, .days button { width: var(--ctl-h); padding: 0; flex: none; }
+.icon-btn svg { width: 18px; height: 18px; }
+.days button { position: relative; }
+
+/* hover */
+.ghost:hover, .pill:hover, .chip:hover, .days button:hover, .field:hover { color: var(--text); border-color: var(--faint); }
+
+/* on/off toggles: a tint */
+.ghost[aria-pressed='true'], .pill[aria-pressed='true'] { color: var(--text); background: var(--bg-3); border-color: var(--faint); }
+.chip[aria-pressed='true'] {
+  color: var(--text);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border-color: color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+/* single choice (tabs, days): solid */
+.tabs { padding: 2px; gap: 2px; background: var(--bg-2); }
+.tabs button {
+  height: 100%;
+  padding: 0 var(--ctl-px);
+  border-radius: var(--ctl-r);
+  color: var(--muted);
+  transition: var(--ctl-t);
+}
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-selected='true'], .days button[aria-selected='true'] {
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+  font-weight: 600;
+}
+
+/* fields: selects and inputs */
+.field {
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg-2);
+  vertical-align: middle;
+}
+.field:focus { outline: none; border-color: var(--accent); }
+select.field {
+  appearance: none;
+  padding-right: 28px;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+input.field[type='time'] { font-variant-numeric: tabular-nums; }
+.tz-edit .field { width: 220px; }
 
 /* ---------- header ---------- */
 .top {
@@ -190,15 +267,6 @@ a { color: inherit; }
 .whereami .clock { color: var(--text); font-weight: 600; }
 .whereami .dot { color: var(--faint); }
 .tz-edit { display: inline-flex; gap: 6px; align-items: center; }
-.tz-edit input {
-  font: inherit; font-size: 15px;
-  width: 220px;
-  padding: 4px 10px;
-  color: var(--text);
-  background: var(--bg-2);
-  border: 1px solid var(--faint);
-  border-radius: 8px;
-}
 
 .live { margin-bottom: 16px; }
 .nothing {
@@ -383,17 +451,6 @@ a { color: inherit; }
   gap: 6px;
   margin-top: 14px;
 }
-.days button {
-  position: relative;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
-}
-.days button:hover { color: var(--text); border-color: var(--faint); }
-.days button[aria-selected='true'] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 650; }
 .days button.is-today::after {
   content: '';
   position: absolute;
@@ -406,28 +463,11 @@ a { color: inherit; }
 /* ---------- filters ---------- */
 .filter-block { margin-bottom: 22px; }
 .pills, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.pill, .chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), opacity .2s var(--ease);
-}
-.pill:hover, .chip:hover { border-color: var(--faint); color: var(--text); }
-.pill[aria-pressed='true'] { background: var(--bg-3); color: var(--text); border-color: var(--faint); }
 .pill.nodata { border-style: dashed; opacity: .6; }
 .pill.nodata[aria-pressed='true'] { opacity: 1; }
 .flag { font-size: 1.05em; }
 
 .chip .icon { fill: var(--muted); transition: fill .2s var(--ease); }
-.chip[aria-pressed='true'] {
-  color: var(--text);
-  border-color: color-mix(in srgb, var(--c) 45%, transparent);
-  background: color-mix(in srgb, var(--c) 10%, transparent);
-}
 .chip[aria-pressed='true'] .icon { fill: var(--c); }
 .chip.unreachable { opacity: .4; }
 
@@ -456,7 +496,6 @@ summary::before {
 }
 details[open] > summary::before { transform: rotate(45deg); }
 .swatch { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
-summary .ghost[aria-pressed='true'] { color: var(--text); }
 
 /* ---------- popover ---------- */
 .popover {
@@ -490,26 +529,9 @@ summary .ghost[aria-pressed='true'] { color: var(--text); }
 .pop-src a:hover { color: var(--text); }
 
 /* ---------- view bar ---------- */
-.icon-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; }
-.icon-btn svg { width: 18px; height: 18px; }
 .view-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .view-actions { display: flex; gap: 6px; margin-left: auto; }
 .view-actions[hidden], .view[hidden] { display: none; }
-.tabs {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-}
-.tabs button {
-  padding: 5px 14px;
-  border-radius: 999px;
-  color: var(--muted);
-  transition: background .2s var(--ease), color .2s var(--ease);
-}
-.tabs button:hover { color: var(--text); }
-.tabs button[aria-selected='true'] { background: var(--text); color: var(--bg); font-weight: 600; }
 
 /* ---------- week ---------- */
 .wk-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
@@ -570,16 +592,6 @@ summary .ghost[aria-pressed='true'] { color: var(--text); }
 .conv { display: grid; gap: 16px; max-width: 640px; }
 .conv-card { padding: 18px 20px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line); }
 .conv-q { margin: 0 0 10px; font-size: 17px; line-height: 2.1; }
-.conv select, .conv input {
-  font: inherit;
-  font-size: 15px;
-  padding: 4px 8px;
-  color: var(--text);
-  background: var(--bg-3);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-.conv input[type='time'] { font-variant-numeric: tabular-nums; }
 .conv-hint { color: var(--faint); font-size: 13px; }
 .conv-result { margin: 0; font-size: 20px; }
 .conv-result strong { font-weight: 650; }
@@ -662,12 +674,11 @@ summary .ghost[aria-pressed='true'] { color: var(--text); }
   .globe-slot { width: 88px; justify-self: center; order: -1; }
   .pills, .chips { gap: 4px; }
   .filter-block { margin-bottom: 12px; }
-  .filters details summary { padding: 2px 0; }
-  .filters details { margin-bottom: 4px; }
+  .filters details summary { padding: 0; margin-bottom: 4px; }
+  .filters details { margin-bottom: 6px; }
   .nodata-note { margin: 6px 0 0; font-size: 12px; }
   /* not enough width for the countdown next to each upcoming name */
   .up-in { display: none; }
-  .pill, .chip { padding: 2px 8px; font-size: 13px; gap: 4px; }
   .foot { width: 100%; max-width: 1480px; padding: 0 24px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .foot p { margin: 0; overflow: hidden; text-overflow: ellipsis; }
 }

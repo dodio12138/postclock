@@ -64,14 +64,14 @@ function build() {
   root.innerHTML = `
     <div class="conv">
       <section class="conv-card">
-        <p class="conv-q">${esc(s.reachA)} <select data-c="aud">${auds}</select> ${esc(s.reachB)}
-          <select data-c="aday">${days(input.aday)}</select>
-          <input type="time" data-c="atime" value="${input.atime}" step="900" /> ${esc(s.reachC)}</p>
+        <p class="conv-q">${esc(s.reachA)} <select class="field" data-c="aud">${auds}</select> ${esc(s.reachB)}
+          <select class="field" data-c="aday">${days(input.aday)}</select>
+          <input class="field" type="time" data-c="atime" value="${input.atime}" step="900" /> ${esc(s.reachC)}</p>
         <div class="conv-a" data-out="a"></div>
       </section>
       <section class="conv-card">
-        <p class="conv-q">${esc(s.postA)} <select data-c="mday">${days(input.mday)}</select>
-          <input type="time" data-c="mtime" value="${input.mtime}" step="900" /> ${esc(s.postB)}
+        <p class="conv-q">${esc(s.postA)} <select class="field" data-c="mday">${days(input.mday)}</select>
+          <input class="field" type="time" data-c="mtime" value="${input.mtime}" step="900" /> ${esc(s.postB)}
           <span class="conv-hint">${esc(s.postHint)}</span></p>
         <ul class="conv-list" data-out="b"></ul>
       </section>
