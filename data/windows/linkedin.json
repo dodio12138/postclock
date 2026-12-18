@@ -91,5 +91,140 @@
         ]
       }
     ]
+  },
+  {
+    "platform": "linkedin",
+    "audience": "uk",
+    "days": [
+      2,
+      3
+    ],
+    "from": "10:00",
+    "to": "12:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Rule of thumb",
+      "zh": "经验之谈"
+    },
+    "sources": [
+      68
+    ]
+  },
+  {
+    "platform": "linkedin",
+    "audience": "uk",
+    "days": [
+      4
+    ],
+    "from": "11:00",
+    "to": "19:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Thursday, office hours",
+      "zh": "周四上班时间"
+    },
+    "sources": [
+      65
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          65
+        ]
+      }
+    ]
+  },
+  {
+    "platform": "linkedin",
+    "audience": "uk",
+    "days": [
+      5
+    ],
+    "from": "09:00",
+    "to": "17:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Friday, office hours",
+      "zh": "周五上班时间"
+    },
+    "sources": [
+      65
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          65
+        ]
+      }
+    ]
+  },
+  {
+    "platform": "linkedin",
+    "audience": "in",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "08:00",
+    "to": "10:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "220k Indian posts, one study",
+      "zh": "22 万条印度帖子，单一研究"
+    },
+    "sources": [
+      70
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "B",
+        "sources": [
+          70
+        ]
+      }
+    ]
+  },
+  {
+    "platform": "linkedin",
+    "audience": "in",
+    "days": [
+      7
+    ],
+    "from": "12:00",
+    "to": "13:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Sunday; small sample",
+      "zh": "周日；样本少"
+    },
+    "sources": [
+      70
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          70
+        ]
+      }
+    ]
   }
 ]

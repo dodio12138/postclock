@@ -15,6 +15,8 @@ export interface Window {
   ramp?: number | [number, number];
   /** What the sources measured, metric by metric. Absent = one overall recommendation at `confidence`. */
   signals?: Signal[];
+  /** Set on windows the app estimates for an audience with no data: copied from `from`'s windows in local time. */
+  estimate?: { from: string };
 }
 
 export type Metric = 'online' | 'engagement' | 'competition';

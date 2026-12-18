@@ -415,6 +415,9 @@ input.field[type='time'] { font-variant-numeric: tabular-nums; }
   cursor: pointer;
 }
 .dial .ramp-stop { stop-color: var(--c); }
+/* estimates: a dashed outline over a fainter fill */
+.dial .est .arc:not(.ramp) { stroke: var(--c); stroke-opacity: .7; stroke-width: 1.2; stroke-dasharray: 4 3; fill-opacity: calc(var(--o) * .55); }
+.est-tag { font-size: 11px; line-height: 1; color: var(--muted); border: 1px dashed var(--faint); border-radius: 4px; padding: 2px 4px; white-space: nowrap; }
 .dial [data-key]:hover .arc, .dial [data-key]:focus-visible .arc { fill-opacity: 1; }
 .dial [data-key]:focus-visible { outline: none; }
 .dial .arc-label {

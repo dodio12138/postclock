@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { audiences, sources, windows } from '../src/data';
 
 // v0.3 bar from docs/DEVELOPMENT.md: each new audience has sourced windows on ≥ 3 platforms.
-const MEETS_BAR = ['jp', 'eu-central', 'br', 'au-east'];
+const MEETS_BAR = ['jp', 'eu-central', 'br', 'au-east', 'uk'];
 // Searched for and not found yet (see CONTRIBUTING): shown as partial / "no data yet" in the app.
 const KNOWN_GAPS = ['in', 'kr'];
 

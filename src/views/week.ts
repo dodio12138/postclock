@@ -50,7 +50,7 @@ function cellHtml(c: Cell): string {
     .map(
       (o) => `<li style="--c: var(--g-${o.p.group})">${iconSvg(o.p.icon)}<span>${esc(o.p.name[L])}</span>
         <span class="aud">${o.a.flag}</span>
-        <span class="conf conf-${o.w.confidence}">${o.w.confidence}</span>
+        <span class="conf conf-${o.w.confidence}">${o.w.confidence}</span>${o.w.estimate ? `<span class="est-tag">${esc(t.estTag)}</span>` : ''}
         <span class="num pop-k">${hm(o.start, state.me)}–${hm(o.end, state.me)}</span>${
           o.start >= c.end ? `<span class="phase">${esc(t.phase.in)}</span>` : o.end <= c.start ? `<span class="phase">${esc(t.phase.out)}</span>` : ''
         }</li>`,

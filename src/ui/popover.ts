@@ -1,4 +1,4 @@
-import { sources } from '../data';
+import { audienceById, composition, shareOf, sources } from '../data';
 import { strings } from '../i18n';
 import { fmtDays, signalsOf, type Occ } from '../model';
 import { state } from '../state';
@@ -39,7 +39,19 @@ function rampRow(o: Occ): string {
 /** Each metric the sources measured, or a note that they only gave an overall recommendation. */
 function signalsHtml(o: Occ): string {
   const t = strings[state.lang];
-  if (!o.w.signals?.length) return `<p class="pop-conf">${o.w.confidence} · ${esc(t.conf[o.w.confidence])}<br>${esc(t.overallNote)}</p>`;
+  const L = state.lang;
+  if (o.w.estimate) {
+    const from = audienceById.get(o.w.estimate.from)!;
+    const sh = shareOf(o.p.id, o.a);
+    const c = composition[o.p.id];
+    const share = sh
+      ? `<p class="pop-conf">${esc((sh.listed ? t.shareListed : t.shareUnder).replace('{aud}', o.a.name[L]).replace('{pct}', sh.pct.toFixed(1)))}
+          <a href="${esc(c.url)}" target="_blank" rel="noopener">Similarweb ${esc(c.date)}</a></p>`
+      : '';
+    return `<p class="pop-conf est-note">${esc(t.estNote.replace('{aud}', o.a.name[L]).replace('{from}', `${from.flag} ${from.name[L]}`))}</p>${share}`;
+  }
+  if (o.p.clock) return `<p class="pop-conf">${esc(t.clockNote.replace('{city}', o.a.city[L]))}</p>${overall(o)}`;
+  if (!o.w.signals?.length) return overall(o);
   const rows = signalsOf(o.w)
     .map(
       (sg) => `<div class="pop-row"><span class="pop-k">${esc(t.metrics[sg.metric])}</span>
@@ -48,6 +60,12 @@ function signalsHtml(o: Occ): string {
     )
     .join('');
   return `${rows}<div class="pop-row"><span class="pop-k">${esc(t.strength)}</span><span class="pop-v num">${Math.round(o.strength * 100)}%</span></div>`;
+}
+
+function overall(o: Occ): string {
+  const t = strings[state.lang];
+  if (o.w.signals?.length) return '';
+  return `<p class="pop-conf">${o.w.confidence} · ${esc(t.conf[o.w.confidence])}<br>${esc(t.overallNote)}</p>`;
 }
 
 export function popoverHtml(o: Occ): string {
@@ -64,6 +82,7 @@ export function popoverHtml(o: Occ): string {
     <header class="pop-head" style="--c: var(--g-${o.p.group})">
       ${iconSvg(o.p.icon)}<strong>${esc(o.p.name[L])}</strong>
       <span class="conf conf-${o.w.confidence}" title="${esc(t.conf[o.w.confidence])}">${o.w.confidence}</span>
+      ${o.w.estimate ? `<span class="est-tag">${esc(t.estTag)}</span>` : ''}
     </header>
     ${o.w.note ? `<p class="pop-note">${esc(o.w.note[L])}</p>` : ''}
     ${rangeIn(o, o.a.tz, audLabel, !sameDay)}

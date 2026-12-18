@@ -8,7 +8,7 @@ const read = (f: string) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
 const errors: string[] = [];
 const fail = (m: string) => errors.push(m);
 
-const platforms: { id: string; group: string }[] = read('platforms.json');
+const platforms: { id: string; group: string; audience?: string; clock?: boolean; template?: string }[] = read('platforms.json');
 const audiences: { id: string; tz: string }[] = read('audiences.json');
 const sources: { id: number; url: string }[] = read('sources.json');
 const pIds = new Set(platforms.map((p) => p.id));
@@ -107,6 +107,13 @@ for (let i = 0; i < all.length; i++) {
     const hit = a.spans.some(([a0, a1]) => b.spans.some(([b0, b1]) => a0 < b1 && b0 < a1));
     if (hit) fail(`${b.at}: overlaps ${a.at} (same platform and audience) — merge them or split the days`);
   }
+}
+
+// Estimate templates must be an audience with windows for that platform; home-only and clock platforms take none.
+for (const p of platforms) {
+  if (!p.template) continue;
+  if (p.audience || p.clock) fail(`platforms.json ${p.id}: template makes no sense with audience or clock`);
+  else if (!all.some((x) => x.key === `${p.id}|${p.template}`)) fail(`platforms.json ${p.id}: template ${p.template} has no windows`);
 }
 
 // Coverage table for the CI job summary: platforms × audiences, best confidence in each cell.

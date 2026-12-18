@@ -1,5 +1,5 @@
 [
-  { "id": "cn", "name": { "en": "China", "zh": "中国" }, "city": { "en": "Beijing", "zh": "北京" }, "flag": "🇨🇳", "tz": "Asia/Shanghai", "countries": ["CN"] },
+  { "id": "cn", "name": { "en": "China", "zh": "中国" }, "city": { "en": "Beijing", "zh": "北京" }, "flag": "🇨🇳", "tz": "Asia/Shanghai", "countries": ["CN"], "noEstimates": true },
   { "id": "us-east", "name": { "en": "US East", "zh": "美东" }, "city": { "en": "New York", "zh": "纽约" }, "flag": "🇺🇸", "tz": "America/New_York", "countries": ["US", "CA"] },
   { "id": "us-west", "name": { "en": "US West", "zh": "美西" }, "city": { "en": "Los Angeles", "zh": "洛杉矶" }, "flag": "🇺🇸", "tz": "America/Los_Angeles", "countries": ["US", "CA"] },
   { "id": "uk", "name": { "en": "UK", "zh": "英国" }, "city": { "en": "London", "zh": "伦敦" }, "flag": "🇬🇧", "tz": "Europe/London", "countries": ["GB", "IE"] },

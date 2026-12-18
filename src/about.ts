@@ -1,9 +1,9 @@
 // Docs page: method, confidence, coverage, every window and every source — all generated from data/.
 import './styles/main.css';
-import { audiences, platformById, platforms, sources, windows, type Lang } from './data';
+import { audiences, composition, platformById, platforms, sources, windows, type Lang } from './data';
 import { CONTRIBUTING_URL, ISSUE_URL, REPO_URL } from './config';
 import { browserLang, strings } from './i18n';
-import { fmtDays } from './model';
+import { allWindows, fmtDays } from './model';
 import { esc } from './ui/dom';
 import { iconSvg } from './ui/icons';
 import { applyTheme } from './ui/theme';
@@ -26,10 +26,13 @@ const TEXT = {
     edge: [
       '活跃不会准点开关。每条时段两边默认渐入渐出，长度是时段的一半，限制在 30–60 分钟；来源说边缘是硬的就写 0，比如 Product Hunt 00:01 PT 换榜，之前发就算前一天。表盘弧线两端、热力图的相邻小时和「正当时」的进度条都按这条曲线淡入淡出。',
       '「好不好」可以拆成三件事：<strong>在线人数</strong>（有多少人在）、<strong>互动率</strong>（每条帖子拿到多少赞和回复）、<strong>同时段竞争</strong>（多少人同时在发，越多越差）。来源分开测过的，每项各记来源和可靠度，再按可靠度加权（A 3 · B 2 · C 1）合成 0–100% 的强度。',
+      '某个平台没有针对某地受众的数据时，用估算补上：人按当地作息上网，所以把模板受众（多数来自跨国汇总、按当地时间统计的研究）的时段搬到该地的当地时间，可靠度记 C、权重打七折，表盘上是虚线。只在中国用的平台不估算；Product Hunt 换榜、Steam 发布这类由平台时钟决定的时段，对所有受众都一样。',
       '目前大部分来源只给「几点发」的整体建议，没有分开测，这类时段按整体推荐算、强度 100%，弹窗里会写明。分指标的数据欢迎补充。',
     ],
     covTitle: '覆盖情况',
-    covNote: '每格是该平台面向该受众的最高可靠度；「·」是还没有数据。',
+    covNote: '每格是该平台面向该受众的最高可靠度。「≈」没有本地数据，用估算；「⏱」时间由平台时钟决定，对所有受众一样；「·」没有数据也不估算（只在中国用的平台）。',
+    estLegend: '估算',
+    clockLegend: '平台时钟',
     wanted: '最缺',
     winTitle: '全部时段',
     when: '当地时间',
@@ -38,6 +41,8 @@ const TEXT = {
     used: '被 {n} 条时段引用',
     sample: '样本 {n}',
     type: { official: '官方', research: '研究', experience: '经验' },
+    compTitle: '用户组成',
+    compNote: '各平台网页访问量排名前五的国家（Similarweb，只算网页、不算 App）。估算的时段会在弹窗里标出该地占比，占比很低时那个平台对该地受众本来就不重要。',
     contribTitle: '补充数据',
     contrib: `知道某个受众什么时候在线？<a href="{issue}">开一个 issue</a> 贴上来源就行，或者按 <a href="{guide}">贡献指南</a> 直接提 PR，CI 会自动检查格式、时区、来源和重叠。代码 MIT，数据 CC BY 4.0。<a href="{repo}">GitHub 仓库</a>`,
   },
@@ -58,10 +63,13 @@ const TEXT = {
     edge: [
       "Activity doesn't switch on at the minute. Each window fades in before it starts and out after it ends, by default over half its length, clamped to 30–60 minutes; a source that says the edge is hard gets 0. Product Hunt, for one, resets at 00:01 PT, so launching earlier counts for the day before. The dial's arc ends, the heatmap's neighbouring hours and the Now bars all follow this curve.",
       'How good a window is can be split into three things: <strong>people online</strong>, <strong>engagement</strong> (likes and replies per post) and <strong>competing posts</strong> (how many others post then; more is worse). Where a source measured them separately, each gets its own sources and confidence, and they combine, weighted A 3 · B 2 · C 1, into a 0–100% strength.',
+      "When a platform has no data for an audience, an estimate fills in. People keep to their local clock, so the template audience's windows (mostly from studies pooled across countries, in local time) move to that audience's local time, rated C and weighted at 70%, drawn dashed on the dial. Platforms used only in China get no estimates; windows set by the platform's own clock, such as Product Hunt's daily reset or Steam's release time, hold for every audience.",
       'Most sources so far only say when to post, without measuring these separately. Such windows count as one overall recommendation at 100% strength, and the popover says so. Per-metric data is welcome.',
     ],
     covTitle: 'Coverage',
-    covNote: 'Each cell is the best confidence for that platform and audience; "·" means no data yet.',
+    covNote: 'Each cell is the best confidence for that platform and audience. "≈": no local data, estimated; "⏱": set by the platform\'s clock, the same for everyone; "·": no data and no estimate (platforms used in China only).',
+    estLegend: 'estimate',
+    clockLegend: 'platform clock',
     wanted: 'wanted',
     winTitle: 'All windows',
     when: 'Local time',
@@ -70,10 +78,15 @@ const TEXT = {
     used: 'cited by {n} window(s)',
     sample: 'sample {n}',
     type: { official: 'official', research: 'research', experience: 'practitioner' },
+    compTitle: 'Who uses each platform',
+    compNote: "Top 5 countries by each platform's web visits (Similarweb; web only, apps not counted). An estimated window's popover shows that audience's share; a tiny share means the platform matters little there anyway.",
     contribTitle: 'Contribute data',
     contrib: `Know when an audience is online? <a href="{issue}">Open an issue</a> with the source, or follow the <a href="{guide}">contributing guide</a> and send a pull request — CI checks the format, time zones, sources and overlaps. Code MIT, data CC BY 4.0. <a href="{repo}">GitHub repository</a>`,
   },
 };
+
+/** Regional-indicator flag for an ISO country code. */
+const flagOf = (iso: string) => String.fromCodePoint(...[...iso].map((ch) => 0x1f1a5 + ch.charCodeAt(0)));
 
 const q = new URLSearchParams(location.search);
 let lang: Lang = q.get('lang') === 'en' || q.get('lang') === 'zh' ? (q.get('lang') as Lang) : browserLang();
@@ -94,7 +107,9 @@ function render() {
       .map((p) => {
         const cells = auds.map((a) => {
           const best = windows.filter((w) => w.platform === p.id && w.audience === a.id).map((w) => w.confidence).sort()[0];
-          return `<td>${best ? `<span class="conf conf-${best}">${best}</span>` : '<span class="dot-empty">·</span>'}</td>`;
+          const est = !best && allWindows.some((w) => w.estimate && w.platform === p.id && w.audience === a.id);
+          const clock = !best && p.clock;
+          return `<td>${best ? `<span class="conf conf-${best}">${best}</span>` : est ? `<span class="dot-empty" title="${esc(t.estLegend)}">≈</span>` : clock ? `<span class="dot-empty" title="${esc(t.clockLegend)}">⏱</span>` : '<span class="dot-empty">·</span>'}</td>`;
         });
         return `<tr><th style="--c: var(--g-${p.group})">${iconSvg(p.icon)} ${esc(p.name[lang])}</th>${cells.join('')}</tr>`;
       })
@@ -137,6 +152,15 @@ function render() {
     <dl class="confs">${(['A', 'B', 'C'] as const).map((c) => `<div><dt><span class="conf conf-${c}">${c}</span></dt><dd>${t.conf[c]}</dd></div>`).join('')}</dl>
     <h2>${t.edgeTitle}</h2><ul>${t.edge.map((x) => `<li>${x}</li>`).join('')}</ul>
     <h2>${t.covTitle}</h2><p class="muted">${t.covNote}</p>${cov}
+    <h2>${t.compTitle}</h2><p class="muted">${t.compNote}</p>
+    <div class="doc-scroll"><table class="wins"><tbody>${platforms
+      .filter((p) => composition[p.id])
+      .map((p) => {
+        const c = composition[p.id];
+        const top = Object.entries(c.top).map(([k, v]) => `${flagOf(k)} ${v.toFixed(1)}%`).join(' · ');
+        return `<tr><td style="--c: var(--g-${p.group})">${iconSvg(p.icon)} ${esc(p.name[lang])}</td><td class="muted">${top}</td><td><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.date)}</a></td></tr>`;
+      })
+      .join('')}</tbody></table></div>
     <h2 id="contribute">${t.contribTitle}</h2>
     <p>${t.contrib.replace('{issue}', ISSUE_URL).replace('{guide}', CONTRIBUTING_URL).replace('{repo}', REPO_URL)}</p>
     <h2>${t.winTitle}</h2>${byAud}

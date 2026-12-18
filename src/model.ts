@@ -1,4 +1,4 @@
-import { audienceById, platformById, windows, type Audience, type Platform } from './data';
+import { audienceById, audiences, platformById, platforms, windows, type Audience, type Platform } from './data';
 import type { State } from './state';
 import { addDays, instantOf, parseHM, slotsFor, wallAt, type Signal, type Window } from './time';
 import type { Strings } from './i18n';
@@ -44,7 +44,7 @@ export function strengthOf(w: Window): number {
     sum += WEIGHT[sg.confidence] * FAVOUR[level];
     wsum += WEIGHT[sg.confidence];
   }
-  return wsum ? sum / wsum : 1;
+  return (wsum ? sum / wsum : 1) * (w.estimate ? ESTIMATE_WEIGHT : 1);
 }
 
 const smooth = (x: number) => x * x * (3 - 2 * x);
@@ -73,18 +73,47 @@ export function phaseAt(o: Occ, t: number): 'before' | 'in' | 'core' | 'out' | '
   return 'after';
 }
 
+/** Estimates weigh this much of a measured window of the same confidence. */
+export const ESTIMATE_WEIGHT = 0.7;
+
+/**
+ * Windows for audiences that have none for a platform. People keep to their local clock, so the
+ * template audience's windows (mostly from studies pooled across countries, in local time) are
+ * moved to the other audience's local time: rated C, without the template's per-metric signals.
+ * Not for platforms used in one country only, nor for ones whose windows follow the platform's clock.
+ */
+function estimates(): Window[] {
+  const out: Window[] = [];
+  for (const p of platforms) {
+    if (!p.template || p.audience || p.clock) continue;
+    const base = windows.filter((w) => w.platform === p.id && w.audience === p.template);
+    for (const a of audiences) {
+      if (a.hidden || a.noEstimates || windows.some((w) => w.platform === p.id && w.audience === a.id)) continue;
+      for (const w of base)
+        out.push({ ...w, audience: a.id, confidence: 'C', signals: undefined, estimate: { from: p.template } });
+    }
+  }
+  return out;
+}
+
+/** Measured windows plus estimates. */
+export const allWindows: Window[] = [...windows, ...estimates()];
+
 export const windowKey = new Map<Window, string>();
 {
   const n = new Map<string, number>();
-  for (const w of windows) {
+  for (const w of allWindows) {
     const i = n.get(w.platform) ?? 0;
     n.set(w.platform, i + 1);
-    windowKey.set(w, `${w.platform}#${i}`);
+    windowKey.set(w, w.estimate ? `${w.platform}~${w.audience}#${i}` : `${w.platform}#${i}`);
   }
 }
 
+/** Windows for the chosen platforms and audiences; global and platform-clock windows always count. */
 export function visibleWindows(s: State): Window[] {
-  return windows.filter((w) => s.p.includes(w.platform) && (w.audience === 'global' || s.aud.includes(w.audience)));
+  return allWindows.filter(
+    (w) => s.p.includes(w.platform) && (w.audience === 'global' || platformById.get(w.platform)?.clock || s.aud.includes(w.audience)),
+  );
 }
 
 export function occurrences(s: State, from: number, to: number): Occ[] {

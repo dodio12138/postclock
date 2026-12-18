@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { curveAt, curveMean, occurrences, rampOf, strengthOf, weekGrid } from '../src/model';
+import { allWindows, curveAt, curveMean, ESTIMATE_WEIGHT, occurrences, rampOf, strengthOf, visibleWindows, weekGrid } from '../src/model';
 import type { Window } from '../src/time';
 import { dayBounds, dstMismatch, fmtHours } from '../src/time';
 import type { State } from '../src/state';
@@ -140,5 +140,34 @@ describe('strength from signals', () => {
       ],
     });
     expect(s).toBeCloseTo((3 * 1 + 1 * 0.35) / 4);
+  });
+});
+
+describe('estimates for audiences without data', () => {
+  const only = (p: string[], aud: string[]) => visibleWindows({ ...london, p, aud });
+
+  it('fills itch for Central Europe from US East, in local time, rated C and weighted lower', () => {
+    const ws = only(['itch'], ['eu-central']);
+    expect(ws.length).toBeGreaterThan(0);
+    const us = allWindows.find((w) => w.platform === 'itch' && w.audience === 'us-east' && !w.estimate)!;
+    const eu = ws[0];
+    expect(eu.estimate).toEqual({ from: 'us-east' });
+    expect([eu.from, eu.to, eu.confidence]).toEqual([us.from, us.to, 'C']);
+    expect(strengthOf(eu)).toBeCloseTo(ESTIMATE_WEIGHT);
+    // 09:00 in Berlin, not 09:00 in New York
+    const o = occurrences({ ...london, p: ['itch'], aud: ['eu-central'] }, Date.parse('2026-12-15T00:00:00Z'), Date.parse('2026-12-16T00:00:00Z'));
+    expect(new Date(o[0].start).toISOString()).toBe('2026-12-15T08:00:00.000Z');
+  });
+
+  it('never estimates over measured data, nor for China-only platforms', () => {
+    expect(only(['x'], ['us-east']).every((w) => !w.estimate)).toBe(true);
+    expect(only(['v2ex', 'bilibili'], ['us-east', 'uk'])).toHaveLength(0);
+    expect(only(['itch', 'x', 'instagram'], ['cn'])).toHaveLength(0); // blocked or barely used in China
+  });
+
+  it('shows platform-clock launches for any audience', () => {
+    const ws = only(['producthunt', 'steam'], ['eu-central']);
+    expect(ws.map((w) => w.platform).sort()).toEqual(['producthunt', 'steam']);
+    expect(ws.every((w) => w.audience === 'us-west' && !w.estimate)).toBe(true);
   });
 });

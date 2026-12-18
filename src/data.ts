@@ -1,6 +1,7 @@
 import platformsJson from '../data/platforms.json';
 import audiencesJson from '../data/audiences.json';
 import sourcesJson from '../data/sources.json';
+import compositionJson from '../data/composition.json';
 import type { Window } from './time';
 
 export type Lang = 'en' | 'zh';
@@ -12,8 +13,12 @@ export interface Platform {
   name: L10n;
   icon: string;
   group: Group;
-  audience?: string;
+  audience?: string; // home audience: the platform is only used there (Chinese platforms)
   schedule: boolean;
+  /** Its windows are set by the platform's own clock (a daily reset, a release time) and hold for every audience. */
+  clock?: boolean;
+  /** Audience whose windows stand in, in local time, for audiences with no data of their own. */
+  template?: string;
 }
 
 export interface Audience {
@@ -24,6 +29,8 @@ export interface Audience {
   tz: string;
   countries: string[];
   hidden?: boolean;
+  /** Most foreign platforms are blocked or barely used here, so none are estimated for it. */
+  noEstimates?: boolean;
 }
 
 export interface Source {
@@ -50,5 +57,23 @@ export const audienceById = new Map(audiences.map((a) => [a.id, a]));
 
 /** Audiences that have at least one window. */
 export const audiencesWithData = new Set(windows.map((w) => w.audience));
+
+export interface Composition {
+  metric: string;
+  date: string;
+  url: string;
+  top: Record<string, number>; // ISO country → % of the platform's web visits
+}
+/** Where each platform's users are, by share of web visits (top 5 countries only). */
+export const composition = compositionJson as Record<string, Composition>;
+
+/** Share of a platform's traffic from an audience's countries: a number, or the cap it sits under when it isn't in the top 5. */
+export function shareOf(platform: string, audience: Audience): { pct: number; listed: boolean } | null {
+  const c = composition[platform];
+  if (!c) return null;
+  const hits = audience.countries.filter((k) => k in c.top);
+  if (hits.length) return { pct: hits.reduce((s, k) => s + c.top[k], 0), listed: true };
+  return { pct: Math.min(...Object.values(c.top)), listed: false };
+}
 
 export const GROUPS: Group[] = ['cn', 'social', 'video', 'launch'];

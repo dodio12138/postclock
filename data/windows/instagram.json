@@ -372,5 +372,73 @@
         ]
       }
     ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "uk",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "from": "17:00",
+    "to": "21:00",
+    "confidence": "A",
+    "kind": "post",
+    "note": {
+      "en": "Weekday evenings",
+      "zh": "工作日晚上"
+    },
+    "sources": [
+      65,
+      66
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "B",
+        "sources": [
+          66
+        ]
+      },
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "A",
+        "sources": [
+          65
+        ]
+      }
+    ]
+  },
+  {
+    "platform": "instagram",
+    "audience": "uk",
+    "days": [
+      7
+    ],
+    "from": "14:00",
+    "to": "22:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Sunday activity (Comscore panel)",
+      "zh": "周日活跃（Comscore 样本）"
+    },
+    "sources": [
+      66
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          66
+        ]
+      }
+    ]
   }
 ]

@@ -442,5 +442,73 @@
     "url": "https://birdeye.com/blog/best-time-to-post-on-youtube-australia/",
     "year": 2026,
     "type": "experience"
+  },
+  {
+    "id": 65,
+    "title": "Sprout Social: Best times to post on social media in the UK (2026)",
+    "url": "https://sproutsocial.com/insights/best-times-to-post-on-social-media-uk/",
+    "year": 2026,
+    "sample": 230000000,
+    "type": "research"
+  },
+  {
+    "id": 66,
+    "title": "IAB UK / Comscore Social: Best times to post by platform in the UK (June 2025)",
+    "url": "https://www.iabuk.com/member-content/best-times-post-social-platform-uk",
+    "year": 2025,
+    "type": "research"
+  },
+  {
+    "id": 67,
+    "title": "Dash Social: Best time to post on TikTok (2026, UK brand subset)",
+    "url": "https://www.dashsocial.com/blog/best-time-to-post-on-tiktok",
+    "year": 2026,
+    "sample": 340112,
+    "type": "research"
+  },
+  {
+    "id": 68,
+    "title": "Hopper HQ: Best time to post on LinkedIn in the UK",
+    "url": "https://www.hopperhq.com/blog/best-time-to-post-on-linkedin-uk/",
+    "year": 2026,
+    "type": "experience"
+  },
+  {
+    "id": 69,
+    "title": "Alan Spicer: Best time to upload YouTube videos in the UK",
+    "url": "https://alanspicer.com/best-time-to-upload-youtube-uk/",
+    "year": 2026,
+    "type": "experience"
+  },
+  {
+    "id": 70,
+    "title": "MagicPost: Best time to post on LinkedIn in India (2026, IST)",
+    "url": "https://magicpost.in/blog/best-time-to-post-on-linkedin-india",
+    "year": 2026,
+    "sample": 220220,
+    "type": "research"
+  },
+  {
+    "id": 71,
+    "title": "comnico We Love Social: SNS投稿の最適な時間帯",
+    "url": "https://www.comnico.jp/we-love-social/sns-posting-time",
+    "year": 2026,
+    "type": "experience"
+  },
+  {
+    "id": 72,
+    "title": "現代ビジネス: SNSに投稿するタイミング（Klout 調査）",
+    "url": "https://gendai.media/articles/-/44072",
+    "year": 2015,
+    "sample": 500000,
+    "type": "research"
+  },
+  {
+    "id": 73,
+    "title": "통계청 2024년 생활시간조사（세계일보 보도）",
+    "url": "https://www.segye.com/newsView/20250803503450",
+    "year": 2024,
+    "sample": 25000,
+    "type": "official"
   }
 ]

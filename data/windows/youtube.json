@@ -165,5 +165,70 @@
         ]
       }
     ]
+  },
+  {
+    "platform": "youtube",
+    "audience": "uk",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "15:00",
+    "to": "17:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Rule of thumb",
+      "zh": "经验之谈"
+    },
+    "sources": [
+      69
+    ]
+  },
+  {
+    "platform": "youtube",
+    "audience": "uk",
+    "days": [
+      6
+    ],
+    "from": "09:00",
+    "to": "11:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Saturday morning, rule of thumb",
+      "zh": "周六上午，经验之谈"
+    },
+    "sources": [
+      69
+    ]
+  },
+  {
+    "platform": "youtube",
+    "audience": "kr",
+    "from": "21:00",
+    "to": "24:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Video watching peaks after 9 pm (national time-use survey, all video)",
+      "zh": "晚 9 点后看视频最多（国家时间使用调查，含所有视频）"
+    },
+    "sources": [
+      73
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          73
+        ]
+      }
+    ]
   }
 ]

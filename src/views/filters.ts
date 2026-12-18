@@ -1,5 +1,6 @@
 // Audience capsules and grouped platform chips.
-import { audiences, audiencesWithData, GROUPS, platforms, windows } from '../data';
+import { audiences, audiencesWithData, GROUPS, platforms } from '../data';
+import { visibleWindows } from '../model';
 import { ISSUE_URL } from '../config';
 import { strings } from '../i18n';
 import { state, update } from '../state';
@@ -69,7 +70,7 @@ export function mountFilters(el: HTMLElement) {
 
 /** Platforms that have a window for the selected audiences. */
 function reachable(id: string): boolean {
-  return windows.some((w) => w.platform === id && (w.audience === 'global' || state.aud.includes(w.audience)));
+  return visibleWindows({ ...state, p: [id] }).length > 0;
 }
 
 export function render() {

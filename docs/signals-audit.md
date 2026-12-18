@@ -43,3 +43,21 @@ Fixed:
 | linkedin Central Europe, Tue–Fri 14–17 | Only Friday differs (13–16), and it overlaps. |
 
 Unopenable: sources 5 (CAPTCHA), 6 (403), 7 (timeout), 14 (gone).
+
+## Country coverage search (2026-12-18)
+
+A search for time-of-day data specific to each missing platform × audience pair.
+
+**Found and added:**
+- **UK:** Sprout Social UK (230M+ UK engagements) for Instagram, Facebook, LinkedIn, TikTok and X, backed in part by Comscore's UK panel (via IAB UK) and Dash Social's UK brands. YouTube UK comes from one practitioner guide (C).
+- **India, LinkedIn:** MagicPost, 220k Indian posts. Rated B because it is a single vendor.
+- **Japan, Facebook:** comnico plus a 2015 Klout study (Tokyo).
+- **Korea, YouTube:** Statistics Korea's 2024 time-use survey. It covers video watching in general, so it is rated C.
+
+**Nothing exists** for US West on any platform: US studies pool local time across the country. There is also nothing for Central Europe on Bluesky, Reddit, TikTok or itch; Korea on X, Instagram, Facebook, TikTok, Reddit, Bluesky or LinkedIn; Brazil on Bluesky, Reddit, LinkedIn or YouTube; India on X, Facebook, YouTube, Reddit or Bluesky; Japan on Bluesky, Reddit, LinkedIn or itch; and Australia on Bluesky or Reddit. Korean market reports (Nasmedia, Opensurvey, Mezzomedia) keep their hourly breakdowns out of public summaries.
+
+**Those pairs use estimates.** Each platform has a template audience (`template` in `platforms.json`). Its windows move to the other audience's local time, rated C, without the template's signals, and weighted at 70%. China gets no estimates, because most of these platforms are blocked or barely used there. Product Hunt and Steam are set by the platform for worldwide users (`clock`), so their windows show for every audience.
+
+**User composition** (`data/composition.json`): each platform's top 5 countries by web visits, from Similarweb (Nov 2026). An estimate's popover shows the audience's share, or says it is below the fifth country's. Web traffic undercounts app-heavy platforms (Instagram, TikTok, Facebook).
+
+Possible next steps: count hourly Bluesky posts by language from the public firehose (Japanese, Portuguese), and use Statistics Korea's raw time-use data for hourly social media use.

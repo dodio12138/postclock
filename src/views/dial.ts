@@ -252,6 +252,7 @@ export function render(animate = true) {
       item.leaving = false;
       item.occ = occ;
     }
+    item.g.classList.toggle('est', !!occ.w.estimate);
     item.g.setAttribute('style', `--c: var(--g-${occ.p.group}); --o: calc(var(--o-${occ.w.confidence}) * ${occ.strength.toFixed(2)})`);
     item.g.setAttribute(
       'aria-label',

@@ -11,8 +11,8 @@
     "confidence": "B",
     "kind": "launch",
     "note": {
-      "en": "Default 10:00 PT; avoid Tuesdays and sales",
-      "zh": "默认 10:00 PT；避开周二和大促"
+      "en": "Common practice is 10:00 PT; Valve sets only the date. Avoid Tuesdays and big sales",
+      "zh": "常见做法是 10:00 PT（Valve 只规定日期）；避开周二和大促"
     },
     "sources": [
       34,

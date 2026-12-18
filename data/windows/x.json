@@ -239,5 +239,118 @@
         ]
       }
     ]
+  },
+  {
+    "platform": "x",
+    "audience": "uk",
+    "days": [
+      2
+    ],
+    "from": "16:00",
+    "to": "21:00",
+    "confidence": "B",
+    "kind": "post",
+    "note": {
+      "en": "Tuesday late afternoon",
+      "zh": "周二傍晚"
+    },
+    "sources": [
+      65,
+      66
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "B",
+        "sources": [
+          65
+        ]
+      }
+    ]
+  },
+  {
+    "platform": "x",
+    "audience": "uk",
+    "days": [
+      3
+    ],
+    "from": "16:00",
+    "to": "22:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Comscore peaks Wednesday morning instead",
+      "zh": "Comscore 的周三高峰在早上"
+    },
+    "sources": [
+      65
+    ],
+    "signals": [
+      {
+        "metric": "engagement",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          65
+        ]
+      }
+    ]
+  },
+  {
+    "platform": "x",
+    "audience": "uk",
+    "days": [
+      5
+    ],
+    "from": "18:00",
+    "to": "21:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Friday evening activity",
+      "zh": "周五晚上活跃"
+    },
+    "sources": [
+      66
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          66
+        ]
+      }
+    ]
+  },
+  {
+    "platform": "x",
+    "audience": "uk",
+    "days": [
+      7
+    ],
+    "from": "20:00",
+    "to": "23:00",
+    "confidence": "C",
+    "kind": "post",
+    "note": {
+      "en": "Sunday evening activity; Sprout rates Sunday low",
+      "zh": "周日晚上活跃；Sprout 认为周日差"
+    },
+    "sources": [
+      66
+    ],
+    "signals": [
+      {
+        "metric": "online",
+        "level": "high",
+        "confidence": "C",
+        "sources": [
+          66
+        ]
+      }
+    ]
   }
 ]

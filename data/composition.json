@@ -1,0 +1,146 @@
+{
+  "x": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/x.com/",
+    "top": {
+      "US": 29.47,
+      "JP": 11.47,
+      "GB": 4.12,
+      "ES": 3.63,
+      "BR": 3.58
+    }
+  },
+  "bluesky": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/bsky.app/",
+    "top": {
+      "US": 52.39,
+      "GB": 7.46,
+      "JP": 5.58,
+      "CA": 5.23,
+      "DE": 4.81
+    }
+  },
+  "reddit": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/reddit.com/",
+    "top": {
+      "US": 47.32,
+      "GB": 6.18,
+      "CA": 6.11,
+      "AU": 3.89,
+      "IN": 3.56
+    }
+  },
+  "instagram": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/instagram.com/",
+    "top": {
+      "US": 20.33,
+      "BR": 9.57,
+      "IN": 6.15,
+      "GB": 3.59,
+      "CA": 3.34
+    }
+  },
+  "facebook": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/facebook.com/",
+    "top": {
+      "US": 24.33,
+      "PH": 6.4,
+      "VN": 5.84,
+      "CA": 3.75,
+      "TH": 3.66
+    }
+  },
+  "linkedin": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/linkedin.com/",
+    "top": {
+      "US": 34.57,
+      "IN": 8.07,
+      "GB": 5.99,
+      "BR": 4.24,
+      "CA": 4.11
+    }
+  },
+  "youtube": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/youtube.com/",
+    "top": {
+      "US": 21.94,
+      "IN": 5.51,
+      "BR": 4.81,
+      "JP": 4.52,
+      "DE": 3.54
+    }
+  },
+  "tiktok": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/tiktok.com/",
+    "top": {
+      "US": 19.87,
+      "VN": 8.2,
+      "BR": 6.03,
+      "ID": 4.77,
+      "PH": 4.61
+    }
+  },
+  "itch": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/itch.io/",
+    "top": {
+      "US": 32.11,
+      "RU": 5.62,
+      "DE": 4.74,
+      "BR": 3.92,
+      "GB": 3.82
+    }
+  },
+  "producthunt": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/producthunt.com/",
+    "top": {
+      "US": 71.96,
+      "IN": 3.56,
+      "VN": 2.4,
+      "GB": 2.27,
+      "FR": 1.73
+    }
+  },
+  "hn": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/news.ycombinator.com/",
+    "top": {
+      "US": 19.23,
+      "GB": 7.99,
+      "DE": 4.52,
+      "ES": 3.59,
+      "FR": 3.38
+    }
+  },
+  "steam": {
+    "metric": "web visits share, top 5 countries",
+    "date": "2026-11",
+    "url": "https://www.similarweb.com/website/steampowered.com/",
+    "top": {
+      "US": 16.62,
+      "JP": 10.84,
+      "RU": 8.3,
+      "BR": 4.68,
+      "DE": 4.28
+    }
+  }
+}

@@ -107,6 +107,7 @@ function audTag(o: Occ): string {
 }
 
 function kindTag(o: Occ): string {
+  if (o.w.estimate) return `<span class="est-tag">${esc(strings[state.lang].estTag)}</span>`;
   if (o.w.kind === 'post') return '';
   return `<span class="kind kind-${o.w.kind}">${esc(strings[state.lang].kind[o.w.kind])}</span>`;
 }
