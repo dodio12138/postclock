@@ -148,3 +148,27 @@ export function hm(t: number, tz: string): string {
   const w = wallAt(t, tz);
   return `${String(w.hour).padStart(2, '0')}:${String(w.minute).padStart(2, '0')}`;
 }
+
+/**
+ * If the gap between two zones at t differs from both its January and July
+ * values, their DST switches are out of step this week. Returns the gap now
+ * and the usual gap(s) in ms (a minus b), or null when nothing is unusual.
+ */
+export function dstMismatch(a: string, b: string, t: number): { now: number; usual: number[] } | null {
+  const gap = (x: number) => offsetAt(x, a) - offsetAt(x, b);
+  const y = new Date(t).getUTCFullYear();
+  const jan = gap(Date.UTC(y, 0, 15));
+  const jul = gap(Date.UTC(y, 6, 15));
+  const now = gap(t);
+  if (now === jan || now === jul) return null;
+  return { now, usual: [...new Set([jan, jul])].sort((p, q) => p - q) };
+}
+
+/** "5", "−3:30", "5:45" for an offset in ms. */
+export function fmtHours(ms: number): string {
+  const sign = ms < 0 ? '−' : '';
+  const mins = Math.round(Math.abs(ms) / 60_000);
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return `${sign}${h}${m ? ':' + String(m).padStart(2, '0') : ''}`;
+}

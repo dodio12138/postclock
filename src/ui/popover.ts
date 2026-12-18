@@ -53,9 +53,13 @@ export function popoverHtml(o: Occ): string {
 }
 
 export function showPopover(o: Occ, x: number, y: number, pin = false) {
+  showPopoverHtml(popoverHtml(o), x, y, pin);
+}
+
+export function showPopoverHtml(html: string, x: number, y: number, pin = false) {
   if (pinned && !pin) return;
   const p = ensure();
-  p.innerHTML = popoverHtml(o);
+  p.innerHTML = html;
   p.classList.add('open');
   pinned = pin;
   const r = p.getBoundingClientRect();

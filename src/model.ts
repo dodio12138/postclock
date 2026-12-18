@@ -1,6 +1,6 @@
 import { audienceById, platformById, windows, type Audience, type Platform } from './data';
 import type { State } from './state';
-import { slotsFor, type Window } from './time';
+import { addDays, instantOf, slotsFor, wallAt, type Window } from './time';
 import type { Strings } from './i18n';
 
 export interface Occ {
@@ -65,4 +65,55 @@ export function fmtDays(days: number[] | undefined, t: Strings): string {
   const contiguous = d.length > 2 && d.every((x, i) => i === 0 || x === d[i - 1] + 1);
   if (contiguous) return `${t.weekdays[d[0] - 1]}${t.rangeSep}${t.weekdays[d[d.length - 1] - 1]}`;
   return d.map((x) => t.weekdays[x - 1]).join(t.daysSep);
+}
+
+export const WEIGHT = { A: 3, B: 2, C: 1 } as const;
+
+export interface Cell {
+  col: number; // 0 = Monday
+  hour: number;
+  start: number;
+  end: number;
+  score: number; // Σ weight × share of the hour covered
+  items: Occ[];
+  best: 'A' | 'B' | 'C' | null;
+  rank: number; // 1–3 for the hottest cells, else 0
+}
+
+/** Monday 00:00 of the week containing t, in tz, as a calendar date. */
+export function weekStartDate(t: number, tz: string): [number, number, number] {
+  const w = wallAt(t, tz);
+  return addDays(w.year, w.month, w.day, 1 - w.weekday);
+}
+
+/** 7 × 24 grid of the user's local week (Mon–Sun), built from the same occurrences as the dial. */
+export function weekGrid(s: State, t: number): Cell[][] {
+  const [y, m, d] = weekStartDate(t, s.me);
+  const [ey, em, ed] = addDays(y, m, d, 7);
+  const occs = occurrences(s, instantOf(y, m, d, 0, s.me), instantOf(ey, em, ed, 0, s.me));
+  const grid: Cell[][] = [];
+  for (let col = 0; col < 7; col++) {
+    const [cy, cm, cd] = addDays(y, m, d, col);
+    const column: Cell[] = [];
+    for (let hour = 0; hour < 24; hour++) {
+      const start = instantOf(cy, cm, cd, hour * 60, s.me);
+      const end = instantOf(cy, cm, cd, (hour + 1) * 60, s.me);
+      const items = occs.filter((o) => o.start < end && o.end > start);
+      let score = 0;
+      let best: Cell['best'] = null;
+      for (const o of items) {
+        if (end > start) score += (WEIGHT[o.w.confidence] * (Math.min(end, o.end) - Math.max(start, o.start))) / (end - start);
+        if (!best || o.w.confidence < best) best = o.w.confidence;
+      }
+      column.push({ col, hour, start, end, score, items, best, rank: 0 });
+    }
+    grid.push(column);
+  }
+  grid
+    .flat()
+    .filter((c) => c.score > 0)
+    .sort((a, b) => b.score - a.score || a.start - b.start)
+    .slice(0, 3)
+    .forEach((c, i) => (c.rank = i + 1));
+  return grid;
 }

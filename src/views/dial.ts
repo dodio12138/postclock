@@ -18,7 +18,6 @@ const R_IN = 112; // innermost limit
 const R_SUN0 = 388;
 const R_SUN1 = 404;
 const R_TICK = 412;
-const OPACITY = { A: 1, B: 0.66, C: 0.4 } as const;
 const TWEEN_MS = 300;
 
 interface Geo {
@@ -234,7 +233,7 @@ export function render(animate = true) {
       item.leaving = false;
       item.occ = occ;
     }
-    item.g.setAttribute('style', `--c: var(--g-${occ.p.group}); --o: ${OPACITY[occ.w.confidence]}`);
+    item.g.setAttribute('style', `--c: var(--g-${occ.p.group}); --o: var(--o-${occ.w.confidence})`);
     item.g.setAttribute(
       'aria-label',
       `${occ.p.name[state.lang]} ${occ.a.name[state.lang]} ${hm(occ.start, state.me)}–${hm(occ.end, state.me)} ${occ.w.confidence}`,

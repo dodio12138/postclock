@@ -10,7 +10,11 @@ export interface State {
   p: string[];
   day: number | null; // ISO weekday for the dial; null = today
   lang: Lang;
+  view: View;
 }
+
+export type View = 'dial' | 'week' | 'convert';
+const VIEWS: View[] = ['dial', 'week', 'convert'];
 
 export const DEFAULT_AUD = ['cn', 'us-east', 'us-west', 'uk'];
 const ALL_P = platforms.map((p) => p.id);
@@ -26,6 +30,7 @@ function read(): State {
   const list = (k: string) => q.get(k)?.split(',').filter(Boolean);
   const day = Number(q.get('day'));
   const lang = q.get('lang');
+  const view = q.get('view') as View;
   return {
     me: me && isValidTz(me) ? me : browserTz(),
     meManual: !!(me && isValidTz(me)),
@@ -33,6 +38,7 @@ function read(): State {
     p: (list('p') ?? ALL_P).filter((id) => ALL_P.includes(id)),
     day: day >= 1 && day <= 7 ? day : null,
     lang: lang === 'en' || lang === 'zh' ? lang : browserLang(),
+    view: VIEWS.includes(view) ? view : 'dial',
   };
 }
 
@@ -43,7 +49,7 @@ function write(s: State) {
   if (s.p.length !== ALL_P.length) q.set('p', s.p.join(','));
   if (s.day) q.set('day', String(s.day));
   if (s.lang !== browserLang()) q.set('lang', s.lang);
-  q.set('view', 'dial');
+  q.set('view', s.view);
   const qs = q.toString().replace(/%2F/g, '/').replace(/%2C/g, ',');
   history.replaceState(null, '', `${location.pathname}?${qs}`);
 }

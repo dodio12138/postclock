@@ -6,7 +6,11 @@ Best-time-to-post articles are written in the poster's local time. If you live i
 
 - **Now** — what is live, how long is left, and a countdown to the next window.
 - **Dial** — one circle is your local day; each ring is a platform; arc brightness is how reliable the advice is (A / B / C).
+- **Week** — a 7 × 24 heatmap of your local week; the three hottest hours are marked ①②③.
+- **Convert** — "reach New York at Tue 09:00" → your time, and "if I post now" → everyone's time, with a warning in the weeks when DST is out of step.
+- **Share image** — export the dial as a 1200 × 1200 PNG, ready for X.
 - **Audience** — "where I am" and "who I want to reach" are separate choices.
+- **Dark and light** — follows your system, or pick one.
 - **Shareable** — every filter is in the URL; the recipient sees the same filters in *their* time zone.
 
 No backend, no accounts, no tracking. Every window is labelled with its sources and confidence; C means rule of thumb.
@@ -25,6 +29,6 @@ Data: see [CONTRIBUTING.md](CONTRIBUTING.md). Code MIT, data CC BY 4.0.
 
 ## 中文
 
-**发帖时钟**：打开就告诉你，此刻哪些平台正在推荐时段、下一个好时段几点开始、还有多久，并把一天画成 24 小时表盘。时段按受众当地时间存，按你所在的时区显示，夏令时自动处理。每条时段都标可靠度和来源。
+**发帖时钟**：打开就告诉你，此刻哪些平台正在推荐时段、下一个好时段几点开始、还有多久，并把一天画成 24 小时表盘。还有一周热力图、时区换算器（夏令时不同步的那几周会提醒）、可直接发 X 的分享图，以及暗色和亮色两套主题。时段按受众当地时间存，按你所在的时区显示，夏令时自动处理。每条时段都标可靠度和来源。
 
 开发文档见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)，补数据见 [CONTRIBUTING.md](CONTRIBUTING.md)。
