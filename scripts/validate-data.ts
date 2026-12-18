@@ -71,6 +71,26 @@ for (const f of readdirSync(join(dir, 'windows'))) {
     const src = w.sources as number[];
     if (!Array.isArray(src) || !src.length) fail(`${at}: needs at least one source`);
     else for (const s of src) if (!sIds.has(s)) fail(`${at}: source ${s} not in sources.json`);
+    if (w.ramp !== undefined) {
+      const r = Array.isArray(w.ramp) ? (w.ramp as unknown[]) : [w.ramp, w.ramp];
+      if (r.length !== 2 || r.some((x) => !Number.isInteger(x) || (x as number) < 0 || (x as number) > 180))
+        fail(`${at}: ramp must be minutes 0–180, or [before, after]`);
+    }
+    if (w.signals !== undefined) {
+      const sg = w.signals as Record<string, unknown>[];
+      if (!Array.isArray(sg) || !sg.length) fail(`${at}: signals must be a non-empty list (or leave it out)`);
+      else
+        sg.forEach((x, j) => {
+          const sat = `${at}.signals[${j}]`;
+          if (!['online', 'engagement', 'competition'].includes(x.metric as string)) fail(`${sat}: metric must be online, engagement or competition`);
+          if (!['high', 'mid', 'low'].includes(x.level as string)) fail(`${sat}: level must be high, mid or low`);
+          if (!['A', 'B', 'C'].includes(x.confidence as string)) fail(`${sat}: confidence must be A, B or C`);
+          const ss = x.sources as number[];
+          if (!Array.isArray(ss) || !ss.length) fail(`${sat}: needs at least one source`);
+          else for (const s of ss) if (!sIds.has(s)) fail(`${sat}: source ${s} not in sources.json`);
+          if (sg.findIndex((y) => y.metric === x.metric) !== j) fail(`${sat}: metric ${x.metric} listed twice`);
+        });
+    }
     const key = JSON.stringify([w.platform, w.audience, w.days ?? null, w.from, w.to]);
     if (seen.has(key)) fail(`${at}: duplicates ${seen.get(key)}`);
     seen.set(key, at);

@@ -22,6 +22,12 @@ const TEXT = {
     ],
     confTitle: '可靠度',
     conf: { A: '平台官方数据，或样本很大的研究（约 10 万条帖子 / 账号以上）', B: '两个以上独立来源一致', C: '单一来源或经验之谈' },
+    edgeTitle: '边缘和强度',
+    edge: [
+      '活跃不会准点开关。每条时段两边默认渐入渐出，长度是时段的一半，限制在 30–60 分钟；来源说边缘是硬的就写 0，比如 Product Hunt 00:01 PT 换榜，之前发就算前一天。表盘弧线两端、热力图的相邻小时和「正当时」的进度条都按这条曲线淡入淡出。',
+      '「好不好」可以拆成三件事：<strong>在线人数</strong>（有多少人在）、<strong>互动率</strong>（每条帖子拿到多少赞和回复）、<strong>同时段竞争</strong>（多少人同时在发，越多越差）。来源分开测过的，每项各记来源和可靠度，再按可靠度加权（A 3 · B 2 · C 1）合成 0–100% 的强度。',
+      '目前大部分来源只给「几点发」的整体建议，没有分开测，这类时段按整体推荐算、强度 100%，弹窗里会写明。分指标的数据欢迎补充。',
+    ],
     covTitle: '覆盖情况',
     covNote: '每格是该平台面向该受众的最高可靠度；「·」是还没有数据。',
     wanted: '最缺',
@@ -47,6 +53,12 @@ const TEXT = {
     ],
     confTitle: 'Confidence',
     conf: { A: "Platform's own data, or a large study (roughly 100k+ posts or accounts)", B: 'Two or more independent sources agree', C: 'A single source or a rule of thumb' },
+    edgeTitle: 'Edges and strength',
+    edge: [
+      "Activity doesn't switch on at the minute. Each window fades in before it starts and out after it ends, by default over half its length, clamped to 30–60 minutes; a source that says the edge is hard gets 0. Product Hunt, for one, resets at 00:01 PT, so launching earlier counts for the day before. The dial's arc ends, the heatmap's neighbouring hours and the Now bars all follow this curve.",
+      'How good a window is can be split into three things: <strong>people online</strong>, <strong>engagement</strong> (likes and replies per post) and <strong>competing posts</strong> (how many others post then; more is worse). Where a source measured them separately, each gets its own sources and confidence, and they combine, weighted A 3 · B 2 · C 1, into a 0–100% strength.',
+      'Most sources so far only say when to post, without measuring these separately. Such windows count as one overall recommendation at 100% strength, and the popover says so. Per-metric data is welcome.',
+    ],
     covTitle: 'Coverage',
     covNote: 'Each cell is the best confidence for that platform and audience; "·" means no data yet.',
     wanted: 'wanted',
@@ -120,6 +132,7 @@ function render() {
     <h2>${t.howTitle}</h2><ul>${t.how.map((x) => `<li>${x}</li>`).join('')}</ul>
     <h2>${t.confTitle}</h2>
     <dl class="confs">${(['A', 'B', 'C'] as const).map((c) => `<div><dt><span class="conf conf-${c}">${c}</span></dt><dd>${t.conf[c]}</dd></div>`).join('')}</dl>
+    <h2>${t.edgeTitle}</h2><ul>${t.edge.map((x) => `<li>${x}</li>`).join('')}</ul>
     <h2>${t.covTitle}</h2><p class="muted">${t.covNote}</p>${cov}
     <h2 id="contribute">${t.contribTitle}</h2>
     <p>${t.contrib.replace('{issue}', ISSUE_URL).replace('{guide}', CONTRIBUTING_URL).replace('{repo}', REPO_URL)}</p>

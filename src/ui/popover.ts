@@ -1,6 +1,6 @@
 import { sources } from '../data';
 import { strings } from '../i18n';
-import { fmtDays, type Occ } from '../model';
+import { fmtDays, signalsOf, type Occ } from '../model';
 import { state } from '../state';
 import { hm, wallAt } from '../time';
 import { esc } from './dom';
@@ -28,6 +28,28 @@ function rangeIn(o: Occ, tz: string, label: string, showDay: boolean): string {
   return `<div class="pop-row"><span class="pop-k">${esc(label)}</span><span class="pop-v num">${day}${hm(o.start, tz)}–${hm(o.end, tz)}</span></div>`;
 }
 
+function rampRow(o: Occ): string {
+  const t = strings[state.lang];
+  const a = Math.round(o.rin / 60_000);
+  const b = Math.round(o.rout / 60_000);
+  const v = !a && !b ? t.rampHard : t.rampV.replace('{a}', String(a)).replace('{b}', String(b));
+  return `<div class="pop-row"><span class="pop-k">${esc(t.ramp)}</span><span class="pop-v num">${esc(v)}</span></div>`;
+}
+
+/** Each metric the sources measured, or a note that they only gave an overall recommendation. */
+function signalsHtml(o: Occ): string {
+  const t = strings[state.lang];
+  if (!o.w.signals?.length) return `<p class="pop-conf">${o.w.confidence} · ${esc(t.conf[o.w.confidence])}<br>${esc(t.overallNote)}</p>`;
+  const rows = signalsOf(o.w)
+    .map(
+      (sg) => `<div class="pop-row"><span class="pop-k">${esc(t.metrics[sg.metric])}</span>
+        <span class="pop-v">${esc(t.levels[sg.level])} <span class="conf conf-${sg.confidence}">${sg.confidence}</span>
+        <span class="pop-k">${sg.sources.map((id) => `[${id}]`).join('')}</span></span></div>`,
+    )
+    .join('');
+  return `${rows}<div class="pop-row"><span class="pop-k">${esc(t.strength)}</span><span class="pop-v num">${Math.round(o.strength * 100)}%</span></div>`;
+}
+
 export function popoverHtml(o: Occ): string {
   const t = strings[state.lang];
   const L = state.lang;
@@ -47,7 +69,8 @@ export function popoverHtml(o: Occ): string {
     ${rangeIn(o, o.a.tz, audLabel, !sameDay)}
     ${rangeIn(o, state.me, t.yourTime, !sameDay)}
     <div class="pop-row"><span class="pop-k">${esc(fmtDays(o.w.days, t))}</span><span class="pop-v">${esc(t.kind[o.w.kind])}</span></div>
-    <p class="pop-conf">${o.w.confidence} · ${esc(t.conf[o.w.confidence])}</p>
+    ${rampRow(o)}
+    ${signalsHtml(o)}
     ${src ? `<ul class="pop-src" aria-label="${esc(t.sources)}">${src}</ul>` : ''}
   `;
 }

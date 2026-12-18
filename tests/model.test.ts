@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { occurrences, weekGrid } from '../src/model';
+import { curveAt, curveMean, occurrences, rampOf, strengthOf, weekGrid } from '../src/model';
+import type { Window } from '../src/time';
 import { dayBounds, dstMismatch, fmtHours } from '../src/time';
 import type { State } from '../src/state';
 
@@ -35,14 +36,17 @@ describe('weekGrid', () => {
 
   it('puts X on Tuesday 14:00 London (09:00 New York)', () => {
     expect(grid[1][14].items.map((o) => o.p.id)).toContain('x');
-    expect(grid[1][13].items.map((o) => o.p.id)).not.toContain('x');
+    // 13:00 only holds X's fade-in: it starts at the end of that hour.
+    const x13 = grid[1][13].items.filter((o) => o.p.id === 'x');
+    expect(x13.every((o) => o.start >= grid[1][13].end)).toBe(true);
   });
 
-  it('weights by confidence and by how much of the hour is covered', () => {
-    // Bilibili 10:00–10:30 Beijing (B, weight 2) covers half of London 02:00–03:00;
+  it('weights by confidence and by how much of the hour is covered, fades included', () => {
+    // Bilibili 10:00–10:30 Beijing (B, weight 2) covers half of London 02:00–03:00,
+    // and its 30-minute fade-out fills the other half at a mean of 0.5;
     // V2EX 09:00–11:00 Beijing (C, weight 1) covers all of it on weekdays.
     const cell = grid[0][2];
-    expect(cell.score).toBeCloseTo(2 * 0.5 + 1);
+    expect(cell.score).toBeCloseTo(2 * (0.5 + 0.5 * 0.5) + 1, 2);
   });
 
   it('ranks exactly three hottest cells', () => {
@@ -76,5 +80,65 @@ describe('dstMismatch', () => {
   it('formats odd offsets', () => {
     expect(fmtHours(-3.5 * 3_600_000)).toBe('−3:30');
     expect(fmtHours(5.75 * 3_600_000)).toBe('5:45');
+  });
+});
+
+describe('soft edges', () => {
+  const w = (from: string, to: string, extra: Partial<Window> = {}): Window => ({
+    platform: 'x', audience: 'uk', from, to, confidence: 'B', kind: 'post', sources: [1], ...extra,
+  });
+
+  it('ramps over half the window, clamped to 30–60 minutes', () => {
+    expect(rampOf(w('09:00', '09:30'))).toEqual([30, 30]);
+    expect(rampOf(w('09:00', '10:30'))).toEqual([45, 45]);
+    expect(rampOf(w('09:00', '13:00'))).toEqual([60, 60]);
+    expect(rampOf(w('22:00', '02:00'))).toEqual([60, 60]);
+    expect(rampOf(w('09:00', '10:00', { ramp: [0, 120] }))).toEqual([0, 120]);
+    expect(rampOf(w('09:00', '10:00', { ramp: 15 }))).toEqual([15, 15]);
+  });
+
+  it('rises smoothly to 1 in the window and back to 0', () => {
+    const H = 3_600_000;
+    const o = { start: 10 * H, end: 12 * H, rin: H, rout: H };
+    expect(curveAt(o, 8.9 * H)).toBe(0);
+    expect(curveAt(o, 9.5 * H)).toBeCloseTo(0.5);
+    expect(curveAt(o, 9.25 * H)).toBeLessThan(0.25);
+    expect(curveAt(o, 10 * H)).toBe(1);
+    expect(curveAt(o, 11.99 * H)).toBe(1);
+    expect(curveAt(o, 12.5 * H)).toBeCloseTo(0.5);
+    expect(curveAt(o, 13 * H)).toBe(0);
+    expect(curveMean(o, 9 * H, 10 * H)).toBeCloseTo(0.5, 1);
+    // a hard edge
+    expect(curveAt({ ...o, rin: 0 }, 9.99 * H)).toBe(0);
+  });
+
+  it('Product Hunt has no fade-in: before 00:01 PT is the day before', () => {
+    const grid = weekGrid({ ...london, me: 'America/Los_Angeles', p: ['producthunt'], aud: ['us-west'] }, fri);
+    expect(grid[1][23].score).toBe(0); // Tuesday 23:00 PT
+    expect(grid[2][0].score).toBeGreaterThan(0);
+    expect(grid[2][1].score).toBeGreaterThan(0); // fade-out
+    expect(grid[2][1].score).toBeLessThan(grid[2][0].score);
+  });
+
+  it('heatmap hours next to a window get partial heat', () => {
+    const grid = weekGrid({ ...london, p: ['x'], aud: ['us-east'] }, fri);
+    const [before, inside] = [grid[1][13].score, grid[1][14].score];
+    expect(before).toBeGreaterThan(0);
+    expect(before).toBeLessThan(inside);
+  });
+});
+
+describe('strength from signals', () => {
+  const base: Window = { platform: 'x', audience: 'uk', from: '09:00', to: '10:00', confidence: 'B', kind: 'post', sources: [1] };
+  it('is 1 for an overall recommendation', () => expect(strengthOf(base)).toBe(1));
+  it('weights each metric by confidence; high competition counts against', () => {
+    const s = strengthOf({
+      ...base,
+      signals: [
+        { metric: 'online', level: 'high', confidence: 'A', sources: [1] },
+        { metric: 'competition', level: 'high', confidence: 'C', sources: [1] },
+      ],
+    });
+    expect(s).toBeCloseTo((3 * 1 + 1 * 0.35) / 4);
   });
 });

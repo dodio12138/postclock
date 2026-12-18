@@ -36,6 +36,17 @@ Postclock 的时段数据都在 `data/` 里，每条都必须带来源链接。
   跨午夜写成一条，`to` 早于 `from`，或用 `"24:00"` 结尾，不要拆成两条。
 - `confidence`: `A` official or large-sample data · `B` industry consensus, sources differ · `C` rule of thumb or a single source.
 - `kind`: `post` · `launch` (Show HN, Product Hunt, Steam) · `schedule` (the platform has scheduled publishing, so you need not be online).
+- `ramp` (optional): minutes of fade-in before `from` and fade-out after `to`, one number or `[before, after]`, 0–180. Activity rarely switches on at the minute, so by default the app fades over half the window's length, clamped to 30–60 minutes. Set it only when a source says otherwise; use `0` for a real cliff (Product Hunt resets at 00:01 PT, so it has `[0, 120]`).
+  时段边缘默认渐入渐出（窗口长度的一半，30–60 分钟）。只有来源说明边缘是硬的或更长时才写 `ramp`；真正的「准点」写 0。
+- `signals` (optional): what the sources actually measured, one entry per metric. Leave it out when a source only says "post at X" — the window then counts as one overall recommendation at its `confidence`.
+  来源分开测过才写 `signals`；只说「几点发」的，不写，按整体推荐算。
+  ```json
+  "signals": [
+    { "metric": "online", "level": "high", "confidence": "A", "sources": [12] },
+    { "metric": "competition", "level": "low", "confidence": "B", "sources": [27] }
+  ]
+  ```
+  `metric`: `online` (people active) · `engagement` (likes, replies, upvotes per post) · `competition` (how many others post then; `high` counts against the window). `level`: `high` · `mid` · `low`. The app turns these into one 0–100% strength, each signal weighted by its confidence (A 3 · B 2 · C 1).
 - A new audience goes in `data/audiences.json` with one representative IANA time zone.
   Audiences without windows show "no data yet" in the app — that's where help is most welcome.
 

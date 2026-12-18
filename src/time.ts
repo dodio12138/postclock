@@ -11,6 +11,21 @@ export interface Window {
   kind: 'post' | 'launch' | 'schedule';
   note?: { en: string; zh: string };
   sources: number[];
+  /** Minutes of fade-in before `from` and fade-out after `to`; one number for both. Default: half the window, 30–60. */
+  ramp?: number | [number, number];
+  /** What the sources measured, metric by metric. Absent = one overall recommendation at `confidence`. */
+  signals?: Signal[];
+}
+
+export type Metric = 'online' | 'engagement' | 'competition';
+
+export interface Signal {
+  metric: Metric;
+  /** The measured level: for competition, high is bad. */
+  level: 'high' | 'mid' | 'low';
+  confidence: 'A' | 'B' | 'C';
+  sources: number[];
+  note?: { en: string; zh: string };
 }
 
 export interface Slot {

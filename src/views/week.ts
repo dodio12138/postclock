@@ -51,7 +51,9 @@ function cellHtml(c: Cell): string {
       (o) => `<li style="--c: var(--g-${o.p.group})">${iconSvg(o.p.icon)}<span>${esc(o.p.name[L])}</span>
         <span class="aud">${o.a.flag}</span>
         <span class="conf conf-${o.w.confidence}">${o.w.confidence}</span>
-        <span class="num pop-k">${hm(o.start, state.me)}–${hm(o.end, state.me)}</span></li>`,
+        <span class="num pop-k">${hm(o.start, state.me)}–${hm(o.end, state.me)}</span>${
+          o.start >= c.end ? `<span class="phase">${esc(t.phase.in)}</span>` : o.end <= c.start ? `<span class="phase">${esc(t.phase.out)}</span>` : ''
+        }</li>`,
     )
     .join('');
   return `<header class="pop-head"><strong>${t.weekdays[c.col]} ${hm(c.start, state.me)}–${hm(c.end, state.me)}</strong>

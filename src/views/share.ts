@@ -10,7 +10,7 @@ import { esc } from '../ui/dom';
 const SIZE = 1200;
 const STYLE_PROPS = [
   'fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-linecap', 'opacity',
-  'font-size', 'font-weight', 'font-family', 'font-variant-numeric', 'filter', 'display',
+  'stop-color', 'stop-opacity', 'font-size', 'font-weight', 'font-family', 'font-variant-numeric', 'filter', 'display',
 ];
 
 const ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';

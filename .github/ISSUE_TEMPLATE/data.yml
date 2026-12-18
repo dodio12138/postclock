@@ -42,6 +42,15 @@ body:
       placeholder: https://
     validations:
       required: true
+  - type: checkboxes
+    id: measured
+    attributes:
+      label: What did the source measure? / 来源测了什么（可不填）
+      description: Leave all unticked if it only says when to post. / 只说「几点发」就都不勾。
+      options:
+        - label: People online / 在线人数
+        - label: Engagement per post / 每帖互动
+        - label: How many others post then / 同时段竞争
   - type: textarea
     id: notes
     attributes:

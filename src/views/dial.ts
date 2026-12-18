@@ -4,7 +4,7 @@ import * as SunCalc from 'suncalc';
 import { platforms, type Platform } from '../data';
 import { coords } from '../geo';
 import { strings } from '../i18n';
-import { occurrences, visibleWindows, type Occ } from '../model';
+import { curveAt, occurrences, visibleWindows, type Occ } from '../model';
 import { state, update } from '../state';
 import { addDays, dayBounds, hm, instantOf, wallAt } from '../time';
 import { ease, esc, reducedMotion } from '../ui/dom';
@@ -21,16 +21,24 @@ const R_TICK = 412;
 const TWEEN_MS = 300;
 
 interface Geo {
-  a0: number;
+  b0: number; // fade-in starts
+  a0: number; // core window
   a1: number;
+  b1: number; // fade-out ends
   r0: number;
   r1: number;
 }
+
+type Ramp = { path: SVGPathElement; grad: SVGLinearGradientElement; stops: SVGStopElement[] };
+const STOPS = 6;
+let gradSeq = 0;
 
 interface ArcItem {
   occ: Occ;
   g: SVGGElement;
   path: SVGPathElement;
+  rampIn: Ramp;
+  rampOut: Ramp;
   label: SVGTextElement;
   from: Geo;
   to: Geo;
@@ -38,7 +46,14 @@ interface ArcItem {
   leaving: boolean;
 }
 
-const arcGen = d3arc<Geo>()
+type Band = { a0: number; a1: number; r0: number; r1: number };
+/** Core arcs that fade into a ramp have square ends; a hard edge keeps its rounded corner. */
+const flatGen = d3arc<Band>()
+  .innerRadius((d) => d.r0)
+  .outerRadius((d) => d.r1)
+  .startAngle((d) => d.a0)
+  .endAngle((d) => d.a1);
+const arcGen = d3arc<Band>()
   .innerRadius((d) => d.r0)
   .outerRadius((d) => d.r1)
   .startAngle((d) => d.a0)
@@ -201,9 +216,11 @@ export function render(animate = true) {
     if (!ring) continue;
     const n = seen.get(o.key) ?? 0;
     seen.set(o.key, n + 1);
-    const a0 = angleOf(Math.max(o.start, bounds.start));
-    const a1 = angleOf(Math.min(o.end, bounds.end));
-    next.set(`${o.key}@${n}`, { occ: o, geo: { a0, a1, r0: ring.r0, r1: ring.r1 } });
+    const clamp = (t: number) => angleOf(Math.min(bounds.end, Math.max(bounds.start, t)));
+    next.set(`${o.key}@${n}`, {
+      occ: o,
+      geo: { b0: clamp(o.start - o.rin), a0: clamp(o.start), a1: clamp(o.end), b1: clamp(o.end + o.rout), r0: ring.r0, r1: ring.r1 },
+    });
   }
   const instant = !animate || reducedMotion();
 
@@ -211,7 +228,7 @@ export function render(animate = true) {
     if (!next.has(key)) {
       const mid = (item.cur.a0 + item.cur.a1) / 2;
       item.from = { ...item.cur };
-      item.to = { ...item.cur, a0: mid, a1: mid };
+      item.to = { ...item.cur, b0: mid, a0: mid, a1: mid, b1: mid };
       item.leaving = true;
     }
   }
@@ -221,11 +238,13 @@ export function render(animate = true) {
       const g = svgEl('g', { 'data-key': key, tabindex: 0, role: 'button' });
       const path = svgEl('path', { class: 'arc' });
       const label = svgEl('text', { class: 'arc-label', 'text-anchor': 'middle', dy: '0.35em' });
-      g.append(path, label);
+      const rampIn = makeRamp();
+      const rampOut = makeRamp();
+      g.append(rampIn.grad, rampOut.grad, rampIn.path, rampOut.path, path, label);
       layers.arcs.append(g);
       const mid = (geo.a0 + geo.a1) / 2;
-      const start = { ...geo, a0: mid, a1: mid };
-      item = { occ, g, path, label, from: start, to: geo, cur: start, leaving: false };
+      const start = { ...geo, b0: mid, a0: mid, a1: mid, b1: mid };
+      item = { occ, g, path, rampIn, rampOut, label, from: start, to: geo, cur: start, leaving: false };
       arcs.set(key, item);
     } else {
       item.from = { ...item.cur };
@@ -233,7 +252,7 @@ export function render(animate = true) {
       item.leaving = false;
       item.occ = occ;
     }
-    item.g.setAttribute('style', `--c: var(--g-${occ.p.group}); --o: var(--o-${occ.w.confidence})`);
+    item.g.setAttribute('style', `--c: var(--g-${occ.p.group}); --o: calc(var(--o-${occ.w.confidence}) * ${occ.strength.toFixed(2)})`);
     item.g.setAttribute(
       'aria-label',
       `${occ.p.name[state.lang]} ${occ.a.name[state.lang]} ${hm(occ.start, state.me)}–${hm(occ.end, state.me)} ${occ.w.confidence}`,
@@ -255,12 +274,8 @@ function tween(instant: boolean) {
     for (const [key, it] of arcs) {
       const f = it.from;
       const g = it.to;
-      it.cur = {
-        a0: f.a0 + (g.a0 - f.a0) * k,
-        a1: f.a1 + (g.a1 - f.a1) * k,
-        r0: f.r0 + (g.r0 - f.r0) * k,
-        r1: f.r1 + (g.r1 - f.r1) * k,
-      };
+      const lerp = (key: keyof Geo) => f[key] + (g[key] - f[key]) * k;
+      it.cur = { b0: lerp('b0'), a0: lerp('a0'), a1: lerp('a1'), b1: lerp('b1'), r0: lerp('r0'), r1: lerp('r1') };
       drawArc(it);
       if (k === 1 && it.leaving) {
         it.g.remove();
@@ -273,9 +288,42 @@ function tween(instant: boolean) {
   else anim = requestAnimationFrame(step);
 }
 
+function makeRamp(): Ramp {
+  const id = `ramp-${++gradSeq}`;
+  const grad = svgEl('linearGradient', { id, gradientUnits: 'userSpaceOnUse' });
+  const stops = Array.from({ length: STOPS }, (_, i) => svgEl('stop', { offset: (i / (STOPS - 1)).toFixed(3), class: 'ramp-stop' }));
+  grad.append(...stops);
+  return { path: svgEl('path', { class: 'arc ramp', style: `fill: url(#${id})` }), grad, stops };
+}
+
+const timeOf = (a: number) => bounds.start + (a / TAU) * (bounds.end - bounds.start);
+
+/** A short arc filled with a gradient along its chord, its opacity following the window's curve. */
+function drawRamp(r: Ramp, occ: Occ, a0: number, a1: number, r0: number, r1: number) {
+  if (a1 - a0 < 1e-4) {
+    r.path.setAttribute('d', '');
+    return;
+  }
+  r.path.setAttribute('d', flatGen({ a0, a1, r0, r1 })!);
+  const rm = (r0 + r1) / 2;
+  const [x1, y1] = polar(a0, rm);
+  const [x2, y2] = polar(a1, rm);
+  r.grad.setAttribute('x1', x1.toFixed(1));
+  r.grad.setAttribute('y1', y1.toFixed(1));
+  r.grad.setAttribute('x2', x2.toFixed(1));
+  r.grad.setAttribute('y2', y2.toFixed(1));
+  r.stops.forEach((st, i) => {
+    const a = a0 + ((a1 - a0) * i) / (STOPS - 1);
+    st.setAttribute('stop-opacity', curveAt(occ, Math.min(Math.max(timeOf(a), occ.start - occ.rin), occ.end + occ.rout - 1)).toFixed(3));
+  });
+}
+
 function drawArc(it: ArcItem) {
   const c = it.cur;
-  it.path.setAttribute('d', c.a1 - c.a0 > 1e-4 ? arcGen(c)! : '');
+  const soft = it.occ.rin > 0 || it.occ.rout > 0;
+  it.path.setAttribute('d', c.a1 - c.a0 > 1e-4 ? (soft ? flatGen : arcGen)(c)! : '');
+  drawRamp(it.rampIn, it.occ, c.b0, c.a0, c.r0, c.r1);
+  drawRamp(it.rampOut, it.occ, c.a1, c.b1, c.r0, c.r1);
   const len = (c.a1 - c.a0) * ((c.r0 + c.r1) / 2);
   const [x, y] = polar((c.a0 + c.a1) / 2, (c.r0 + c.r1) / 2);
   it.label.setAttribute('x', x.toFixed(1));

@@ -222,20 +222,24 @@ a { color: inherit; }
 .card-top .icon { width: 20px; height: 20px; }
 .card-note { color: var(--muted); font-size: 13px; }
 .bar {
+  /* the window's profile: fade-in, core, fade-out */
+  --bc: color-mix(in srgb, var(--c) 22%, transparent);
   display: block;
+  position: relative;
   height: 4px;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--c) 18%, transparent);
+  background: linear-gradient(90deg, transparent 0, var(--bc) var(--p0, 0%), var(--bc) var(--p1, 100%), transparent 100%);
   overflow: hidden;
 }
 .bar-fill {
   display: block;
   height: 100%;
-  background: var(--c);
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 1s linear;
+  background: linear-gradient(90deg, transparent 0, var(--c) var(--p0, 0%), var(--c) var(--p1, 100%), transparent 100%);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1s linear;
 }
+.pct { margin-left: auto; font-size: 13px; color: var(--muted); }
+.live-card.phase-in, .live-card.phase-out { opacity: .82; }
 .card-left { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
 
 .aud { font-size: .95em; line-height: 1; }
@@ -342,6 +346,7 @@ a { color: inherit; }
   transition: fill-opacity .2s var(--ease);
   cursor: pointer;
 }
+.dial .ramp-stop { stop-color: var(--c); }
 .dial [data-key]:hover .arc, .dial [data-key]:focus-visible .arc { fill-opacity: 1; }
 .dial [data-key]:focus-visible { outline: none; }
 .dial .arc-label {
@@ -350,7 +355,7 @@ a { color: inherit; }
   font-weight: 800;
   pointer-events: none;
 }
-.dial .live .arc {
+.dial .live .arc:not(.ramp) {
   fill-opacity: 1;
   filter: url(#glow);
   animation: breathe 2.4s ease-in-out infinite;
@@ -634,6 +639,7 @@ summary .ghost[aria-pressed='true'] { color: var(--text); }
 .srcs { list-style: none; padding: 0; display: grid; gap: 6px; font-size: 14px; }
 .srcs li:target { background: var(--bg-3); border-radius: 6px; }
 .foot a { color: var(--muted); }
+.phase { font-size: 11px; color: var(--muted); border: 1px dashed var(--line); border-radius: 4px; padding: 0 4px; }
 
 /* ---------- footer ---------- */
 .foot { max-width: 1280px; margin: 0 auto; padding: 0 24px 32px; color: var(--faint); font-size: 12px; }

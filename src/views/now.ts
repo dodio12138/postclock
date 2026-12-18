@@ -1,7 +1,7 @@
 // "Now": what is live, what is next, and the next few windows.
 import { allTimeZones, browserTz, cityName, isValidTz } from '../geo';
 import { strings } from '../i18n';
-import { fmtClock, fmtDuration, occurrences, type Occ } from '../model';
+import { curveAt, fmtClock, fmtDuration, occurrences, phaseAt, type Occ } from '../model';
 import { state, update } from '../state';
 import { hm, wallAt } from '../time';
 import { esc } from '../ui/dom';
@@ -111,6 +111,15 @@ function kindTag(o: Occ): string {
   return `<span class="kind kind-${o.w.kind}">${esc(strings[state.lang].kind[o.w.kind])}</span>`;
 }
 
+/** Where the window's core sits along the card's bar, which spans fade-in to fade-out. */
+function barStops(o: Occ): string {
+  const total = o.rin + (o.end - o.start) + o.rout;
+  return `--p0: ${((o.rin / total) * 100).toFixed(1)}%; --p1: ${(((o.rin + o.end - o.start) / total) * 100).toFixed(1)}%`;
+}
+
+/** Current strength, 0–1: the window's curve now times how good the window is. */
+const level = (o: Occ, now: number) => curveAt(o, now) * o.strength;
+
 function render(now: number, live: Occ[], next: Occ[]) {
   const t = strings[state.lang];
   const L = state.lang;
@@ -121,8 +130,8 @@ function render(now: number, live: Occ[], next: Occ[]) {
   const liveHtml = live.length
     ? `<h2 class="label">${esc(t.liveNow)}</h2><div class="cards">${live
         .map(
-          (o) => `<button class="card live-card" data-occ="${idx(o)}" style="--c: var(--g-${o.p.group})">
-            <span class="card-top">${iconSvg(o.p.icon)}<strong>${esc(o.p.name[L])}</strong>${audTag(o)}${badge(o)}</span>
+          (o) => `<button class="card live-card phase-${phaseAt(o, now)}" data-occ="${idx(o)}" style="--c: var(--g-${o.p.group}); ${barStops(o)}">
+            <span class="card-top">${iconSvg(o.p.icon)}<strong>${esc(o.p.name[L])}</strong>${audTag(o)}${badge(o)}<span class="pct num" data-pct="${idx(o)}" title="${esc(t.strength)}"></span></span>
             ${o.w.note ? `<span class="card-note">${esc(o.w.note[L])}</span>` : ''}
             <span class="bar"><span class="bar-fill" data-progress="${idx(o)}"></span></span>
             <span class="card-left num"><span data-left="${idx(o)}"></span>${kindTag(o)}</span>
@@ -170,9 +179,12 @@ function render(now: number, live: Occ[], next: Occ[]) {
 export function tick() {
   if (!root) return;
   const now = Date.now();
-  const live = occs.filter((o) => o.start <= now && now < o.end);
-  const next = occs.filter((o) => o.start > now);
-  const sig = `${state.lang}|${state.me}|${editingTz}|${live.map((o) => o.key + o.start).join()}|${next
+  // Live = anything with weight right now, fade-in and fade-out included; strongest first.
+  const live = occs
+    .filter((o) => o.start - o.rin <= now && now < o.end + o.rout)
+    .sort((a, b) => Number(phaseAt(b, now) === 'core') - Number(phaseAt(a, now) === 'core') || level(b, now) - level(a, now));
+  const next = occs.filter((o) => o.start - o.rin > now);
+  const sig = `${state.lang}|${state.me}|${editingTz}|${live.map((o) => o.key + o.start + phaseAt(o, now)).join()}|${next
     .slice(0, 7)
     .map((o) => o.key + o.start)
     .join()}|${wallAt(now, state.me).weekday}`;
@@ -185,10 +197,21 @@ export function tick() {
   if (clock) clock.textContent = hm(now, state.me);
   for (const o of live) {
     const i = occs.indexOf(o);
+    const from = o.start - o.rin;
+    const total = o.end + o.rout - from;
     const fill = root.querySelector<HTMLElement>(`[data-progress="${i}"]`);
-    if (fill) fill.style.transform = `scaleX(${(now - o.start) / (o.end - o.start)})`;
+    if (fill) fill.style.clipPath = `inset(0 ${(100 - ((now - from) / total) * 100).toFixed(2)}% 0 0)`;
+    const pct = root.querySelector(`[data-pct="${i}"]`);
+    if (pct) pct.textContent = `${Math.round(level(o, now) * 100)}%`;
     const left = root.querySelector(`[data-left="${i}"]`);
-    if (left) left.textContent = t.left.replace('{d}', fmtDuration(o.end - now, t, state.lang));
+    const ph = phaseAt(o, now);
+    if (left)
+      left.textContent =
+        ph === 'in'
+          ? t.warming.replace('{d}', fmtDuration(o.start - now, t, state.lang))
+          : ph === 'out'
+            ? t.cooling.replace('{d}', fmtDuration(o.end + o.rout - now, t, state.lang))
+            : t.left.replace('{d}', fmtDuration(o.end - now, t, state.lang));
   }
   for (const el of root.querySelectorAll<HTMLElement>('[data-in]')) {
     const o = occs[Number(el.dataset.in)];
