@@ -66,6 +66,13 @@ export const en: typeof zh = {
   estTag: 'estimate',
   estNote: 'No data for {aud}: {from}\'s windows moved to local time, weighted at 70%',
   clockNote: 'Set by the platform for its worldwide users ({city} time), the same whichever audience you pick',
+  evTitle: 'Special day',
+  evKind: { sale: 'sale', fest: 'festival', shopping: 'shopping', holiday: 'holiday' },
+  evEffect: {
+    busy: 'Everyone posts and launches in these days, so competition is up; a post not made for the occasion is easily drowned out.',
+    quiet: 'The audience is off work and keeps other hours: weekday patterns hold less, and traffic may be lower or later.',
+  },
+  months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   shareListed: '{aud} makes up {pct}% of this platform\'s web visits',
   shareUnder: '{aud} is not in this platform\'s top 5 countries (under {pct}% of web visits)',
   about: 'Method & sources',

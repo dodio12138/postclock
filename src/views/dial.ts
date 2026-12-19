@@ -9,7 +9,8 @@ import { state, update } from '../state';
 import { addDays, dayBounds, hm, instantOf, wallAt } from '../time';
 import { ease, esc, reducedMotion } from '../ui/dom';
 import { iconPath } from '../ui/icons';
-import { hidePopover, showPopover } from '../ui/popover';
+import { effectOf, eventsIn, type EventHit } from '../events';
+import { eventsHtml, hidePopover, showPopover, showPopoverHtml } from '../ui/popover';
 
 const NS = 'http://www.w3.org/2000/svg';
 const TAU = Math.PI * 2;
@@ -74,6 +75,8 @@ let hand: SVGGElement;
 let sweep: SVGPathElement;
 let centerTime: SVGTextElement;
 let centerSub: SVGTextElement;
+let centerEv: SVGTextElement;
+let dayEvents: EventHit[] = [];
 let emptyNote: SVGTextElement;
 const arcs = new Map<string, ArcItem>();
 let bounds = { start: 0, end: 1 };
@@ -111,7 +114,17 @@ export function mountDial(container: HTMLElement) {
   centerTime = svgEl('text', { class: 'c-time num', y: 10, 'text-anchor': 'middle' });
   centerSub = svgEl('text', { class: 'c-sub', y: 40, 'text-anchor': 'middle' });
   emptyNote = svgEl('text', { class: 'c-empty', y: -40, 'text-anchor': 'middle' });
-  layers.center.append(centerTime, centerSub, emptyNote);
+  centerEv = svgEl('text', { class: 'c-ev', y: 72, 'text-anchor': 'middle', tabindex: 0, role: 'button' });
+  layers.center.append(centerTime, centerSub, emptyNote, centerEv);
+  const openEvents = (x: number, y: number) => dayEvents.length && showPopoverHtml(eventsHtml(dayEvents), x, y, true);
+  centerEv.addEventListener('pointerdown', (e) => e.stopPropagation());
+  centerEv.addEventListener('click', (e) => openEvents(e.clientX, e.clientY));
+  centerEv.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    const r = centerEv.getBoundingClientRect();
+    openEvents(r.left, r.bottom);
+  });
 
   dayRow.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-day]');
@@ -187,6 +200,7 @@ export function render(animate = true) {
   const t = strings[state.lang];
   const [y, m, d] = shownDate();
   bounds = dayBounds(y, m, d, state.me);
+  dayEvents = eventsIn(state, bounds.start, bounds.end);
   const today = wallAt(Date.now(), state.me);
   isToday = y === today.year && m === today.month && d === today.day;
 
@@ -412,6 +426,12 @@ function updateCenter() {
   const wd = t.weekdays[(state.day ?? wallAt(now, state.me).weekday) - 1];
   centerTime.textContent = isToday ? hm(now, state.me) : wd;
   centerSub.textContent = isToday ? `${wd} · ${t.today}` : `${m}/${d}${y !== wallAt(now, state.me).year ? `/${y}` : ''}`;
+  const first = dayEvents[0];
+  // New Year in four audiences is one name on the dial; the popover still lists each.
+  const names = [...new Set(dayEvents.map((h) => h.e.name[state.lang]))];
+  centerEv.textContent = first ? `⚑ ${names[0]}${names.length > 1 ? ` +${names.length - 1}` : ''}` : '';
+  centerEv.setAttribute('class', `c-ev ${first ? `ev-${effectOf(first.e.kind)}` : ''}`);
+  centerEv.setAttribute('aria-label', names.join(', '));
 }
 
 let lastMinute = -1;

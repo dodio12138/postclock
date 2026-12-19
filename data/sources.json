@@ -510,5 +510,166 @@
     "year": 2024,
     "sample": 25000,
     "type": "official"
+  },
+  {
+    "id": 74,
+    "title": "Steamworks Documentation – Upcoming Events",
+    "url": "https://partner.steamgames.com/doc/marketing/upcoming_events",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 75,
+    "title": "Steamworks – Steam Winter Sale 2026",
+    "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/2026_winter_sale",
+    "year": 2026,
+    "type": "official"
+  },
+  {
+    "id": 76,
+    "title": "Steamworks – Steam Next Fest: June 2027",
+    "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 77,
+    "title": "国务院办公厅关于2027年部分节假日安排的通知（国办发明电〔2026〕10号）",
+    "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 78,
+    "title": "timeanddate.com – Singles' Day",
+    "url": "https://www.timeanddate.com/holidays/world/singles-day",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 79,
+    "title": "timeanddate.com – Holidays in United States 2026",
+    "url": "https://www.timeanddate.com/holidays/us/2026",
+    "year": 2026,
+    "type": "official"
+  },
+  {
+    "id": 80,
+    "title": "timeanddate.com – Holidays in United States 2027",
+    "url": "https://www.timeanddate.com/holidays/us/2027",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 81,
+    "title": "GOV.UK – UK bank holidays",
+    "url": "https://www.gov.uk/bank-holidays",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 82,
+    "title": "timeanddate.com – Holidays in Germany 2026",
+    "url": "https://www.timeanddate.com/holidays/germany/2026",
+    "year": 2026,
+    "type": "official"
+  },
+  {
+    "id": 83,
+    "title": "timeanddate.com – Holidays in Germany 2027",
+    "url": "https://www.timeanddate.com/holidays/germany/2027",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 84,
+    "title": "timeanddate.com – Holidays in France 2026",
+    "url": "https://www.timeanddate.com/holidays/france/2026",
+    "year": 2026,
+    "type": "official"
+  },
+  {
+    "id": 85,
+    "title": "timeanddate.com – Holidays in France 2027",
+    "url": "https://www.timeanddate.com/holidays/france/2027",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 86,
+    "title": "内閣府 – 国民の祝日について（令和9年）",
+    "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 87,
+    "title": "e-Gov – 行政機関の休日に関する法律 第1条",
+    "url": "https://laws.e-gov.go.jp/api/1/lawdata/363AC0000000091",
+    "year": 2026,
+    "type": "official"
+  },
+  {
+    "id": 88,
+    "title": "timeanddate.com – Holidays in Japan 2026",
+    "url": "https://www.timeanddate.com/holidays/japan/2026",
+    "year": 2026,
+    "type": "official"
+  },
+  {
+    "id": 89,
+    "title": "timeanddate.com – Holidays in Japan 2027",
+    "url": "https://www.timeanddate.com/holidays/japan/2027",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 90,
+    "title": "curythm – 2027年のお盆休みはいつからいつまで?",
+    "url": "https://curythm.com/blog/obon-2027-itsu/",
+    "year": 2027,
+    "type": "experience"
+  },
+  {
+    "id": 91,
+    "title": "한국천문연구원 천문우주지식정보 – 2027 달력자료(공휴일)",
+    "url": "https://astro.kasi.re.kr/kor/life/post/calendarData?search_year=2027",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 92,
+    "title": "timeanddate.com – Holidays in South Korea 2027",
+    "url": "https://www.timeanddate.com/holidays/south-korea/2027",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 93,
+    "title": "timeanddate.com – Holidays in Brazil 2027",
+    "url": "https://www.timeanddate.com/holidays/brazil/2027",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 94,
+    "title": "timeanddate.com – Holidays in India 2027",
+    "url": "https://www.timeanddate.com/holidays/india/2027",
+    "year": 2027,
+    "type": "official"
+  },
+  {
+    "id": 95,
+    "title": "timeanddate.com – Holidays in Australia 2026",
+    "url": "https://www.timeanddate.com/holidays/australia/2026",
+    "year": 2026,
+    "type": "official"
+  },
+  {
+    "id": 96,
+    "title": "timeanddate.com – Holidays in Australia 2027",
+    "url": "https://www.timeanddate.com/holidays/australia/2027",
+    "year": 2027,
+    "type": "official"
   }
 ]

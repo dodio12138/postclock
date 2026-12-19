@@ -117,6 +117,35 @@ for (const p of platforms) {
 }
 
 // Coverage table for the CI job summary: platforms × audiences, best confidence in each cell.
+// Special days: data/events.json
+const KINDS = ['sale', 'fest', 'shopping', 'holiday'];
+const events: Record<string, unknown>[] = read('events.json');
+const evIds = new Set<string>();
+const isDate = (v: unknown) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);
+for (const e of events) {
+  const at = `events.json: ${e.id}`;
+  if (typeof e.id !== 'string' || !e.id) fail('events.json: an event has no id');
+  else if (evIds.has(e.id)) fail(`${at}: duplicate id`);
+  else evIds.add(e.id);
+  const name = e.name as Record<string, string> | undefined;
+  if (!name?.en || !name?.zh) fail(`${at}: name needs en and zh`);
+  if (!KINDS.includes(e.kind as string)) fail(`${at}: kind must be one of ${KINDS.join(', ')}`);
+  if (!isDate(e.from) || !isDate(e.to)) fail(`${at}: from and to must be YYYY-MM-DD dates`);
+  else if ((e.to as string) < (e.from as string)) fail(`${at}: to is before from`);
+  if (e.time !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time as string)) fail(`${at}: time must be HH:MM`);
+  const au = e.audiences as string[] | undefined;
+  if (!Array.isArray(au) || !au.length) fail(`${at}: needs audiences`);
+  else for (const a of au) if (!aIds.has(a)) fail(`${at}: unknown audience ${a}`);
+  if (e.platforms !== undefined) {
+    const ps = e.platforms as string[];
+    if (!Array.isArray(ps) || !ps.length) fail(`${at}: platforms must be a non-empty list`);
+    else for (const x of ps) if (!pIds.has(x)) fail(`${at}: unknown platform ${x}`);
+  }
+  const ss = e.sources as number[] | undefined;
+  if (!Array.isArray(ss) || !ss.length) fail(`${at}: needs at least one source`);
+  else for (const x of ss) if (!sIds.has(x)) fail(`${at}: source ${x} not in sources.json`);
+}
+
 const summary = process.env.GITHUB_STEP_SUMMARY;
 if (summary) {
   const auds = audiences.filter((a) => a.id !== 'global').map((a) => a.id);
@@ -136,4 +165,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`data ok: ${platforms.length} platforms, ${audiences.length} audiences, ${seen.size} windows, ${sources.length} sources`);
+console.log(`data ok: ${platforms.length} platforms, ${audiences.length} audiences, ${seen.size} windows, ${events.length} special days, ${sources.length} sources`);

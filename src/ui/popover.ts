@@ -1,5 +1,6 @@
 import { audienceById, composition, shareOf, sources } from '../data';
 import { strings } from '../i18n';
+import { effectOf, platformNames, type EventHit } from '../events';
 import { fmtDays, signalsOf, type Occ } from '../model';
 import { state } from '../state';
 import { hm, wallAt } from '../time';
@@ -92,6 +93,33 @@ export function popoverHtml(o: Occ): string {
     ${signalsHtml(o)}
     ${src ? `<ul class="pop-src" aria-label="${esc(t.sources)}">${src}</ul>` : ''}
   `;
+}
+
+/** The special days touching a day, one block each: what it is, for whom, when, why it matters, sources. */
+export function eventsHtml(hits: EventHit[]): string {
+  const t = strings[state.lang];
+  const L = state.lang;
+  const date = (s: string) => {
+    const [, m, d] = s.split('-').map(Number);
+    return L === 'zh' ? `${m}月${d}日` : `${t.months[m - 1]} ${d}`;
+  };
+  const blocks = hits.map(({ e, auds }) => {
+    const fx = effectOf(e.kind);
+    const who = e.platforms ? platformNames(e, L).join(' · ') : auds.map((a) => `${a.flag} ${a.name[L]}`).join(' · ');
+    const when = `${date(e.from)}${e.to !== e.from ? ` – ${date(e.to)}` : ''}${e.time ? ` · ${e.time} ${auds[0].city[L]}` : ''}`;
+    const src = e.sources
+      .map((id) => sources.get(id))
+      .filter((s) => !!s)
+      .map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">[${s.id}] ${esc(s.title)}</a></li>`)
+      .join('');
+    return `<section class="ev-block ev-${fx}">
+      <header class="pop-head"><span class="ev-dot"></span><strong>${esc(e.name[L])}</strong><span class="ev-kind">${esc(t.evKind[e.kind])}</span></header>
+      <div class="pop-row"><span class="pop-k">${esc(who)}</span><span class="pop-v num">${esc(when)}</span></div>
+      <p class="pop-conf">${esc(t.evEffect[fx])}${e.note ? ` ${esc(e.note[L])}` : ''}</p>
+      ${src ? `<ul class="pop-src" aria-label="${esc(t.sources)}">${src}</ul>` : ''}
+    </section>`;
+  });
+  return `<p class="pop-k ev-title">${esc(t.evTitle)}</p>${blocks.join('')}`;
 }
 
 export function showPopover(o: Occ, x: number, y: number, pin = false) {

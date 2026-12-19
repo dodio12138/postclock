@@ -50,6 +50,22 @@ Postclock 的时段数据都在 `data/` 里，每条都必须带来源链接。
 - A new audience goes in `data/audiences.json` with one representative IANA time zone.
   Audiences without windows show "no data yet" in the app — that's where help is most welcome.
 
+## Add a special day / 加一个特殊日子
+
+Big sales, festivals and public holidays live in `data/events.json`, one object per line:
+
+```json
+{ "id": "steam-summer-2027", "name": { "en": "Steam Summer Sale", "zh": "Steam 夏季特卖" }, "kind": "sale",
+  "audiences": ["us-west"], "platforms": ["steam"], "from": "2027-06-24", "to": "2027-07-08", "sources": [74] }
+```
+
+- `kind`: `sale`, `fest` or `shopping` (competition is up) or `holiday` (the audience is off work).
+- `from` / `to`: first and last day, inclusive, in the audience's local calendar. `time` (`"10:00"`) when the platform sets a start time.
+- `platforms`: only for a platform's own event. It then shows whenever that platform is picked; `audiences` names the clock it runs on.
+- Use the official announcement as the source (a government notice, Steamworks). Add next year's dates once they are published; past days drop off by themselves.
+
+特殊日子在 `data/events.json`：日期按当地日历，平台活动按平台的时钟；来源用官方公告。
+
 ## Wanted / 最缺的数据
 
 - **India / 印度** — only one small Instagram survey so far. Most "best time to post in India" pages just convert global studies to IST; we need India-specific data (YouTube, X, LinkedIn, ShareChat, Moj).

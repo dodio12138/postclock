@@ -739,3 +739,14 @@ details[open] > summary::before { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Special days: busy (sales, festivals) in the accent, quiet (holidays) in blue. */
+.ev-busy { --ev: var(--accent); }
+.ev-quiet { --ev: var(--g-social); }
+.dial .c-ev { font-size: 20px; font-weight: 600; fill: var(--ev, var(--muted)); cursor: pointer; outline: none; }
+.dial .c-ev:focus-visible { outline: none; text-decoration: underline; }
+.wk-ev { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ev); margin-left: 4px; vertical-align: middle; }
+.ev-title { margin: 0 0 6px; font-size: 12px; }
+.ev-block + .ev-block { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ev-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ev); flex: none; }
+.ev-kind { margin-left: auto; font-size: 11px; color: var(--ev); border: 1px solid var(--ev); border-radius: 4px; padding: 1px 5px; }

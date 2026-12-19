@@ -1,3 +1,4 @@
+import { effectOf, eventsIn } from '../events';
 // Week heatmap: 7 days × 24 local hours, colour = Σ windows × confidence weight.
 import { strings } from '../i18n';
 import { weekGrid, type Cell } from '../model';
@@ -68,8 +69,11 @@ function build(now: number) {
     .map((col, i) => {
       const w = wallAt(col[12].start, state.me);
       const isToday = w.year === today.year && w.month === today.month && w.day === today.day;
-      return `<button class="wk-head ${isToday ? 'is-today' : ''}" data-col="${i}" title="${esc(t.views.dial)}">
-        <span>${esc(t.weekdays[i])}</span><span class="wk-date num">${w.month}/${w.day}</span></button>`;
+      const evs = eventsIn(state, col[0].start, col[23].end);
+      const tip = evs.length ? `${[...new Set(evs.map((h) => h.e.name[state.lang]))].join(' · ')} — ` : '';
+      const dot = evs.length ? `<span class="wk-ev ev-${effectOf(evs[0].e.kind)}" aria-hidden="true"></span>` : '';
+      return `<button class="wk-head ${isToday ? 'is-today' : ''}" data-col="${i}" title="${esc(tip + t.views.dial)}">
+        <span>${esc(t.weekdays[i])}${dot}</span><span class="wk-date num">${w.month}/${w.day}</span></button>`;
     })
     .join('');
   let cells = '';

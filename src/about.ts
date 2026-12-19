@@ -1,5 +1,6 @@
 // Docs page: method, confidence, coverage, every window and every source — all generated from data/.
 import './styles/main.css';
+import { effectOf, events } from './events';
 import { audiences, composition, platformById, platforms, sources, windows, type Lang } from './data';
 import { CONTRIBUTING_URL, ISSUE_URL, REPO_URL } from './config';
 import { browserLang, strings } from './i18n';
@@ -41,6 +42,9 @@ const TEXT = {
     used: '被 {n} 条时段引用',
     sample: '样本 {n}',
     type: { official: '官方', research: '研究', experience: '经验' },
+    evTitle: '特殊日子',
+    evNote: '大促、节展和公共假期。表盘中间和一周视图的日期上会标出来：橙色是「竞争大」（特卖、节展、购物节），蓝色是「受众放假」。只做提醒，不改时段分数。日期按当地日历，平台活动按平台自己的时间。',
+    evKinds: { sale: '特卖', fest: '节展', shopping: '购物节', holiday: '假期' } as Record<string, string>,
     compTitle: '用户组成',
     compNote: '各平台网页访问量排名前五的国家（Similarweb，只算网页、不算 App）。估算的时段会在弹窗里标出该地占比，占比很低时那个平台对该地受众本来就不重要。',
     contribTitle: '补充数据',
@@ -78,6 +82,9 @@ const TEXT = {
     used: 'cited by {n} window(s)',
     sample: 'sample {n}',
     type: { official: 'official', research: 'research', experience: 'practitioner' },
+    evTitle: 'Special days',
+    evNote: 'Big sales, festivals and public holidays. They are marked in the middle of the dial and on the week view\'s dates: amber means competition is up (sales, festivals, shopping days), blue means the audience is on holiday. They are reminders only and do not change window scores. Dates follow the local calendar; platform events follow the platform\'s clock.',
+    evKinds: { sale: 'sale', fest: 'festival', shopping: 'shopping', holiday: 'holiday' } as Record<string, string>,
     compTitle: 'Who uses each platform',
     compNote: "Top 5 countries by each platform's web visits (Similarweb; web only, apps not counted). An estimated window's popover shows that audience's share; a tiny share means the platform matters little there anyway.",
     contribTitle: 'Contribute data',
@@ -152,6 +159,20 @@ function render() {
     <dl class="confs">${(['A', 'B', 'C'] as const).map((c) => `<div><dt><span class="conf conf-${c}">${c}</span></dt><dd>${t.conf[c]}</dd></div>`).join('')}</dl>
     <h2>${t.edgeTitle}</h2><ul>${t.edge.map((x) => `<li>${x}</li>`).join('')}</ul>
     <h2>${t.covTitle}</h2><p class="muted">${t.covNote}</p>${cov}
+    <h2>${t.evTitle}</h2><p class="muted">${t.evNote}</p>
+    <div class="doc-scroll"><table class="wins"><tbody>${events
+      .filter((e) => e.to >= new Date().toISOString().slice(0, 10)) // past ones drop off
+      .sort((a, b) => a.from.localeCompare(b.from))
+      .map((e) => {
+        const who = e.platforms
+          ? e.platforms.map((p) => platformById.get(p)?.name[lang] ?? p).join(' · ')
+          : e.audiences.map((a) => audiences.find((x) => x.id === a)?.flag ?? a).join(' ');
+        const when = e.to === e.from ? e.from : `${e.from} – ${e.to.slice(5)}`;
+        const src = e.sources.map((id) => sources.get(id)).filter((s) => !!s)
+          .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">[${s.id}]</a>`).join(' ');
+        return `<tr class="ev-${effectOf(e.kind)}"><td class="num">${when}${e.time ? ` · ${e.time}` : ''}</td><td><span class="ev-dot" style="display:inline-block"></span> ${esc(e.name[lang])}</td><td class="muted">${t.evKinds[e.kind]}</td><td>${who}</td><td>${src}</td></tr>`;
+      })
+      .join('')}</tbody></table></div>
     <h2>${t.compTitle}</h2><p class="muted">${t.compNote}</p>
     <div class="doc-scroll"><table class="wins"><tbody>${platforms
       .filter((p) => composition[p.id])
